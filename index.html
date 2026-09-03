@@ -292,7 +292,7 @@ section{position:relative;z-index:2;padding:120px clamp(20px,5vw,60px)}
   background:linear-gradient(120deg,var(--teal),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat-grid small{color:var(--text-faint);font-size:13px;letter-spacing:.08em}
 
-.timeline{position:relative;padding-left:30px}
+.timeline{position:relative;padding-left:30px;margin-top:-180px;}
 .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1.5px;background:linear-gradient(var(--teal),transparent)}
 .tl-item{position:relative;padding-bottom:34px}
 .tl-item::before{content:"";position:absolute;left:-30px;top:5px;width:13px;height:13px;border-radius:50%;
@@ -690,10 +690,10 @@ footer{position:relative;z-index:2;padding:80px clamp(20px,5vw,60px) 50px;border
 <section id="about">
   <div class="wrap">
     <div class="reveal"><span class="eyebrow">01 / About</span></div>
-    <h2 class="section-title reveal reveal-d1">Student by day,<br>builder by night.</h2>
+    <h2 class="section-title reveal reveal-d1">Student by day,<br>coder by night.</h2>
     <div class="about-grid">
       <div class="about-bio reveal reveal-d2">
-        <p>I've spent the last few years falling in love with <b>code and design</b> — building websites and small apps, then tweaking them until they feel just right.</p>
+        <p>I've spent the last few years falling in love with <b>code and design</b>, building websites and small apps, then tweaking them until they feel just right.</p>
         <p>My happy place is making something from nothing: a game, a website, a robotics project. I care about the <b>little details</b> that make a project feel polished — even the ones nobody notices.</p>
         <p>When I'm not coding, I'm at robotics club, hanging out with friends, or going down YouTube rabbit holes learning something new.</p>
         <div class="stat-grid">
@@ -702,7 +702,8 @@ footer{position:relative;z-index:2;padding:80px clamp(20px,5vw,60px) 50px;border
         </div>
       </div>
       <div class="timeline reveal reveal-d3">
-        <div class="tl-item"><div class="yr">2025 — NOW</div><h4>Junior Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Diving deeper into computer science, leading the robotics club, and building projects on weekends.</p></div>
+        <div class="tl-item"><div class="yr">2026 — NOW</div><h4>Senior Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Balancing high school finals with late-night coding sessions and building modern web apps.</p></div>
+        <div class="tl-item"><div class="yr">2025 — 2026</div><h4>Junior Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Diving deeper into computer science, leading the robotics club, and building projects on weekends.</p></div>
         <div class="tl-item"><div class="yr">2024 — 2025</div><h4>Sophomore Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Took my first real CS class, taught myself web development, and built my first few websites.</p></div>
         <div class="tl-item"><div class="yr">2023 — 2024</div><h4>Freshman Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Wrote my first lines of code, fell down the coding rabbit hole, and never looked back.</p></div>
       </div>
@@ -745,7 +746,7 @@ footer{position:relative;z-index:2;padding:80px clamp(20px,5vw,60px) 50px;border
     <div class="hs-track" id="hsTrack">
       <article class="hs-panel">
         <div class="hs-media ph"></div>
-        <div class="hs-info"><span class="cat">01 — Website</span><h3>Class Schedule App</h3><p>A web app that helps my classmates track homework and tests. My first real coding project — and people actually use it!</p><div class="ptags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
+        <div class="hs-info"><span class="cat">01 — AI Agent</span><h3>J.A.R.V.I.S. AI</h3><p>A web app that helps my classmates track homework and tests. My first real coding project — and people actually use it!</p><div class="ptags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
       </article>
       <article class="hs-panel">
         <div class="hs-media ph v2"></div>
@@ -1027,19 +1028,19 @@ if(!isTouch){
    5. SKILLS + PROJECTS DATA  (edit me)
    ============================================================ */
 const SKILLS=[
-  {name:'Web Development',pct:85,tags:['HTML','CSS','JavaScript'],icon:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z'},
-  {name:'Python',pct:80,tags:['Python','Pygame','Automation'],icon:'M4 5h16v4H4zM4 11h16v4H4zM4 17h10v2H4z'},
-  {name:'HTML & CSS',pct:72,tags:['Arduino','C++','Sensors'],icon:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 9c0 1.7 3.6 3 8 3s8-1.3 8-3M4 15c0 1.7 3.6 3 8 3s8-1.3 8-3'},
-  {name:'Java',pct:90,tags:['Calculus','Physics','Chemistry'],icon:'M18 10a4 4 0 0 0-7.7-1.3A3.5 3.5 0 1 0 6 16h11a3 3 0 0 0 1-5.9z'},
-  {name:'UI/UX Design',pct:68,tags:['Figma','Canva','UI'],icon:'M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'},
-  {name:'Robotics',pct:75,tags:['Debate','Presenting','Leadership'],icon:'M12 2a5 5 0 0 0-5 5v1a4 4 0 0 0 0 8v1a5 5 0 0 0 10 0v-1a4 4 0 0 0 0-8V7a5 5 0 0 0-5-5z'},
-  {name:'Maths & Science',pct:75,tags:['Debate','Presenting','Leadership'],icon:'M12 2a5 5 0 0 0-5 5v1a4 4 0 0 0 0 8v1a5 5 0 0 0 10 0v-1a4 4 0 0 0 0-8V7a5 5 0 0 0-5-5z'},
-  {name:'AI/ML Learning',pct:75,tags:['Debate','Presenting','Leadership'],icon:'M12 2a5 5 0 0 0-5 5v1a4 4 0 0 0 0 8v1a5 5 0 0 0 10 0v-1a4 4 0 0 0 0-8V7a5 5 0 0 0-5-5z'},
-  {name:'Swift UI/UX',pct:75,tags:['Debate','Presenting','Leadership'],icon:'M12 2a5 5 0 0 0-5 5v1a4 4 0 0 0 0 8v1a5 5 0 0 0 10 0v-1a4 4 0 0 0 0-8V7a5 5 0 0 0-5-5z'},
-  {name:'Public Speaking',pct:75,tags:['Debate','Presenting','Leadership'],icon:'M12 2a5 5 0 0 0-5 5v1a4 4 0 0 0 0 8v1a5 5 0 0 0 10 0v-1a4 4 0 0 0 0-8V7a5 5 0 0 0-5-5z'},
+  {name:'Web Development',pct:95,tags:['HTML','CSS','JavaScript'],icon:'M3 4h18v4H3V4zm0 6h10v10H3V10zm12 0h6v10h-6V10z'},
+  {name:'Python',pct:85,tags:['Python','Pygame','Automation'],icon:'M8 3h6a3 3 0 0 1 3 3v3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm-3 9h14v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-3z'},
+  {name:'HTML & CSS',pct:88,tags:['Websites','Full Stack','Sensors'],icon:'M4 4h16v3H4V4zm0 5h10v3H4V9zm0 5h16v3H4v-3z'},
+  {name:'Java',pct:90,tags:['Java','OOP','Backend'],icon:'M7 2h10v4H7V2zm-2 6h14v12H5V8z'},
+  {name:'UI/UX Design',pct:78,tags:['Figma','Canva','UI'],icon:'M4 5h16v2H4V5zm0 6h10v2H4v-2zm0 6h16v2H4v-2z'},
+  {name:'Robotics',pct:75,tags:['Arduino','C++','REV'],icon:'M9 2h6v4H9V2zm-4 6h14v10H5V8z'},
+  {name:'Maths & Science',pct:95,tags:['Functions','Graphs','Analysis'],icon:'M12 2l3 6 6 1-4.5 4.5 1 6L12 16l-5.5 3.5 1-6L3 9l6-1 3-6z'},
+  {name:'AI/ML Learning',pct:70,tags:['Understanding','Data','Intelligence'],icon:'M12 3a4 4 0 0 1 4 4v3h2v4h-2v3a4 4 0 0 1-8 0v-3H6v-4h2V7a4 4 0 0 1 4-4z'},
+  {name:'Swift UI/UX',pct:75,tags:['iOS','App Dev','Leadership'],icon:'M6 2h12v4H6V2zm-2 6h16v12H4V8z'},
+  {name:'Public Speaking',pct:85,tags:['Debate','Presenting','Communication'],icon:'M4 3h16v10H7l-3 3V3z'}
 ];
 const PROJECTS=[
-  {id:'p1',cat:'web',tag:'WEBSITE',title:'Class Schedule App',cls:'big',media:'ph',
+  {id:'p1',cat:'web',tag:'AI AGENT',title:'J.A.R.V.I.S. AI',cls:'big',media:'ph',
    desc:'A web app that helps my classmates keep track of their schedule, homework, and test dates. I built it over winter break to learn JavaScript — and now a bunch of people at school actually use it.',
    tags:['HTML','CSS','JavaScript'],stats:[['1st','coding project'],['40+','classmates use it'],['100%','self-taught']],demo:'#',code:'#'},
   {id:'p2',cat:'ai',tag:'GAME',title:'Tic-Tac-Toe AI',cls:'',media:'ph v2',
@@ -1110,8 +1111,8 @@ const SERVICES=[
    points:['Math team & tutoring','Debate club','Helping friends with code']},
 ];
 const TESTIMONIALS=[
-  {q:"Dhruv is one of the most curious students I've taught. He picks up new coding concepts fast and always helps his classmates.",n:"Ms. Carter",r:"Computer Science Teacher",i:"MC"},
-  {q:"A reliable, creative member of our robotics team. He'll happily stay after school to get the code just right.",n:"Mr. Diaz",r:"Robotics Club Advisor",i:"MD"},
+  {q:"Dhruv is one of the most curious students I've taught. He picks up new coding concepts fast and always helps his classmates.",n:"Mr. Nguyen",r:"Computer Science Teacher",i:"MN"},
+  {q:"A reliable, creative member of our robotics team. He'll happily stay after school to get the code just right.",n:"Mr. Lozada",r:"Robotics Club Advisor",i:"ML"},
   {q:"Dhruv literally built a game to help me study for math. Honestly the nicest (and nerdiest) friend a person could ask for.",n:"Sofia M.",r:"Classmate & Friend",i:"SM"},
 ];
 const POSTS=[
@@ -1468,5 +1469,16 @@ if(!isTouch){
   aw.addEventListener('mouseleave',()=>av.style.transform='');
 }
 </script>
+
+<audio id="bgMusic" loop>
+    <source src="mixkit-driving-ambition-32.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("click", function () {
+    document.getElementById("bgMusic").play();
+}, { once: true });
+</script>
+
 </body>
 </html>
