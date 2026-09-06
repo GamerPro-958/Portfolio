@@ -16,7 +16,7 @@
 
 <style>
 /* ============================================================
-   DESIGN TOKENS
+   DESIGN COLOURS
    ============================================================ */
 :root{
   --bg:#05060a;
@@ -292,7 +292,7 @@ section{position:relative;z-index:2;padding:120px clamp(20px,5vw,60px)}
   background:linear-gradient(120deg,var(--teal),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat-grid small{color:var(--text-faint);font-size:13px;letter-spacing:.08em}
 
-.timeline{position:relative;padding-left:30px;margin-top:-180px;}
+.timeline{position:relative;padding-left:30px;margin-top:0px;}
 .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1.5px;background:linear-gradient(var(--teal),transparent)}
 .tl-item{position:relative;padding-bottom:34px}
 .tl-item::before{content:"";position:absolute;left:-30px;top:5px;width:13px;height:13px;border-radius:50%;
@@ -715,7 +715,7 @@ footer{position:relative;z-index:2;padding:80px clamp(20px,5vw,60px) 50px;border
 <section id="skills">
   <div class="wrap">
     <div class="reveal"><span class="eyebrow">02 / Skills</span></div>
-    <h2 class="section-title reveal reveal-d1">Stuff I'm<br>good at.</h2>
+    <h2 class="section-title reveal reveal-d1">Things I'm<br>good at.</h2>
     <p class="section-sub reveal reveal-d2">The things I've taught myself — plus a few my classes taught me.</p>
     <div class="skills-grid" id="skillsGrid"></div>
   </div>
@@ -1111,9 +1111,9 @@ const SERVICES=[
    points:['Math team & tutoring','Debate club','Helping friends with code']},
 ];
 const TESTIMONIALS=[
-  {q:"Dhruv is one of the most curious students I've taught. He picks up new coding concepts fast and always helps his classmates.",n:"Mr. Nguyen",r:"Computer Science Teacher",i:"MN"},
-  {q:"A reliable, creative member of our robotics team. He'll happily stay after school to get the code just right.",n:"Mr. Lozada",r:"Robotics Club Advisor",i:"ML"},
-  {q:"Dhruv literally built a game to help me study for math. Honestly the nicest (and nerdiest) friend a person could ask for.",n:"Sofia M.",r:"Classmate & Friend",i:"SM"},
+  {q:"Dhruv consistently goes beyond expectations when working on projects. His ability to turn ideas into functional apps is impressive, especially at his age.",n:"Ms. Carter",r:"Co-op Supervisor",i:"MC"},
+  {q:"Whenever our group had a technical problem, Dhruv was usually the first person looking for a solution. He's hardworking, patient, and always willing to help.",n:"Ethan R.",r:"Classmate",i:"ER"},
+  {q:"Working with Dhruv on volunteer events has been a great experience. He's dependable, organized, and always takes initiative when something needs to get done.",n:"Sarah L.",r:"Volunteer Coordinator",i:"SL"},
 ];
 const POSTS=[
   {cat:'Coding',date:'May 2026',media:'ph',title:'How I built my first website',ex:'The good, the bad, and the very confusing — everything I learned making my schedule app from scratch.'},
@@ -1384,7 +1384,7 @@ const TERM={
   help:`Available commands:
   <span class="acc">about</span>     — who I am
   <span class="acc">skills</span>    — what I know
-  <span class="acc">projects</span>  — stuff I've built
+  <span class="acc">projects</span>  — things I've built
   <span class="acc">contact</span>   — how to reach me
   <span class="acc">socials</span>   — find me online
   <span class="acc">resume</span>    — my one-pager
