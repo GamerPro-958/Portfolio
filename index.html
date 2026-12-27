@@ -894,8 +894,8 @@ html::-webkit-scrollbar-corner {
 
 .cf-glass {
   position: absolute;
-  width: 82%;
-  max-width: 1550px;
+  width: 75%;
+  max-width: 1450px;
   height: 73%;
   border-radius: 36px;
 
@@ -1220,11 +1220,11 @@ html::-webkit-scrollbar-corner {
 }
 
 .cf-prev {
-  left: 4%;
+  left: 8%;
 }
 
 .cf-next {
-  right: 4%;
+  right: 8%;
 }
 
 .cf-arrow:hover {
@@ -1531,6 +1531,770 @@ html::-webkit-scrollbar-corner {
   .cf-hint svg {
     animation: none;
   }
+}
+
+/* ============================================================
+   PROJECT TEAM — SPLIT PANEL
+   =========================================================== */
+/* Team button */
+.team-btn[hidden] {
+  display: none !important;
+}
+.team-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+
+  will-change: transform;
+}
+
+.team-btn:hover {
+  color: var(--teal);
+  border-color: var(--teal);
+  background: var(--panel);
+}
+
+.team-btn.active {
+  color: var(--teal);
+  background: rgba(45, 226, 198, 0.1);
+  border-color: rgba(45, 226, 198, 0.45);
+
+  box-shadow:
+    0 0 22px rgba(45, 226, 198, 0.1);
+}
+
+.team-btn svg {
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   EXISTING PROJECT MODAL
+   ============================================================ */
+
+#modal {
+  overflow: hidden;
+}
+
+#modal .modal-box {
+  position: relative;
+  min-width: 0;
+  flex-shrink: 1;
+  overscroll-behavior: contain;
+}
+
+/* ============================================================
+   TEAM PANEL CONTAINER
+   ============================================================ */
+
+.team-panel {
+  position: relative;
+
+  flex: 0 0 0px;
+  width: 0;
+  min-width: 0;
+
+  height: min(700px, 88vh);
+
+  margin-left: 0;
+
+  overflow: hidden;
+
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    flex-basis 0.65s var(--ease),
+    width 0.65s var(--ease),
+    margin-left 0.65s var(--ease),
+    visibility 0s linear 0.65s;
+}
+
+/* Expand panel */
+
+#modal.team-open .team-panel {
+  flex-basis: 420px;
+  width: 420px;
+
+  margin-left: 24px;
+
+  visibility: visible;
+  pointer-events: auto;
+
+  transition:
+    flex-basis 0.65s var(--ease),
+    width 0.65s var(--ease),
+    margin-left 0.65s var(--ease),
+    visibility 0s;
+}
+
+/* ============================================================
+   GLASS TEAM CARD
+   ============================================================ */
+
+.team-inner {
+  width: 420px;
+  height: 100%;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background: rgba(10, 13, 23, 0.94);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+
+  backdrop-filter: blur(35px);
+  -webkit-backdrop-filter: blur(35px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  opacity: 0;
+  transform: translateX(45px) scale(0.97);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.55s var(--ease);
+}
+
+#modal.team-open .team-inner {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+
+  transition:
+    opacity 0.45s ease 0.2s,
+    transform 0.65s var(--ease) 0.12s;
+}
+
+/* Ambient teal and purple glow */
+
+.team-inner::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(45, 226, 198, 0.09),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 100% 10%,
+      rgba(124, 108, 255, 0.11),
+      transparent 50%
+    );
+
+  pointer-events: none;
+}
+
+/* ============================================================
+   TEAM PANEL HEADER
+   ============================================================ */
+
+.team-header {
+  position: relative;
+
+  padding: 30px 26px 23px;
+
+  border-bottom: 1px solid var(--panel-line);
+
+  flex-shrink: 0;
+}
+
+.team-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  color: var(--teal);
+}
+
+.team-eyebrow::before {
+  content: "";
+
+  width: 20px;
+  height: 1px;
+
+  background: var(--teal);
+}
+
+.team-heading {
+  font-family: "Clash Display", sans-serif;
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.1;
+
+  letter-spacing: -0.025em;
+
+  color: var(--text);
+
+  margin: 13px 0 9px;
+}
+
+.team-subtitle {
+  font-family: "Satoshi", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+
+  color: var(--text-dim);
+}
+
+.team-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 15px;
+
+  padding: 6px 12px;
+
+  background: rgba(45, 226, 198, 0.07);
+  border: 1px solid rgba(45, 226, 198, 0.14);
+  border-radius: 100px;
+
+  color: var(--teal);
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+}
+
+.team-count::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--teal);
+
+  box-shadow:
+    0 0 8px rgba(45, 226, 198, 0.4);
+}
+
+/* ============================================================
+   TEAM CLOSE BUTTON
+   ============================================================ */
+
+.team-close {
+  position: absolute;
+
+  top: 20px;
+  right: 20px;
+
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  color: var(--text-dim);
+
+  border: 1px solid var(--panel-line-strong);
+  background: rgba(255, 255, 255, 0.035);
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.4s var(--ease);
+}
+
+.team-close:hover {
+  background: rgba(45, 226, 198, 0.1);
+  color: var(--teal);
+  transform: rotate(90deg);
+}
+
+/* ============================================================
+   TEAM MEMBER LIST
+   ============================================================ */
+
+.team-list {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  flex: 1;
+  min-height: 0;
+
+  padding: 20px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+}
+
+/* Custom scrollbar */
+
+.team-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.team-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.team-list::-webkit-scrollbar-thumb {
+  background: rgba(45, 226, 198, 0.3);
+  border-radius: 100px;
+}
+
+.team-list::-webkit-scrollbar-thumb:hover {
+  background: var(--teal);
+}
+
+/* ============================================================
+   INDIVIDUAL TEAM MEMBER CARD
+   ============================================================ */
+
+.team-member {
+  position: relative;
+
+  padding: 18px;
+
+  border-radius: 19px;
+
+  background: rgba(255, 255, 255, 0.03);
+
+  border: 1px solid var(--panel-line);
+
+  flex-shrink: 0;
+
+  opacity: 0;
+  transform: translateY(18px);
+
+  transition:
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+/* Staggered entrance animation */
+
+#modal.team-open .team-member {
+  animation: teamMemberIn 0.55s var(--ease) both;
+
+  animation-delay:
+    calc(0.28s + var(--member-index, 0) * 0.075s);
+}
+
+@keyframes teamMemberIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+.team-member:hover {
+  background: rgba(45, 226, 198, 0.035);
+
+  border-color: rgba(45, 226, 198, 0.23);
+}
+
+/* Member information */
+
+.team-member-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.team-member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ============================================================
+   PROFILE PICTURES
+   ============================================================ */
+
+.team-avatar {
+  position: relative;
+
+  width: 52px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    rgba(45, 226, 198, 0.18),
+    rgba(124, 108, 255, 0.22)
+  );
+
+  border: 1px solid rgba(45, 226, 198, 0.25);
+
+  overflow: hidden;
+
+  color: var(--teal);
+
+  font-family: "Clash Display", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.team-avatar img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+
+  transition: transform 0.5s var(--ease);
+}
+
+.team-member:hover .team-avatar img {
+  transform: scale(1.08);
+}
+
+/* ============================================================
+   MEMBER TYPOGRAPHY
+   ============================================================ */
+
+.team-member-name {
+  font-family: "Clash Display", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+
+  letter-spacing: -0.01em;
+
+  color: var(--text);
+
+  margin-bottom: 5px;
+}
+
+.team-member-role {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: var(--teal);
+}
+
+.team-member-bio {
+  font-family: "Satoshi", sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+
+  color: var(--text-dim);
+
+  margin: 14px 0;
+}
+
+/* Technology badges */
+
+.team-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.team-skills span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+
+  color: var(--text-dim);
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid var(--panel-line);
+
+  border-radius: 100px;
+
+  padding: 5px 9px;
+}
+
+/* ============================================================
+   SOCIAL BUTTONS
+   ============================================================ */
+
+.team-socials {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 14px;
+}
+
+.team-socials:empty {
+  display: none;
+}
+
+.team-socials a {
+  width: 31px;
+  height: 31px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--text-dim);
+
+  border: 1px solid var(--panel-line);
+
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s var(--ease),
+    border-color 0.3s ease;
+}
+
+.team-socials a:hover {
+  color: var(--teal);
+
+  background: rgba(45, 226, 198, 0.08);
+
+  border-color: rgba(45, 226, 198, 0.25);
+
+  transform: translateY(-3px);
+}
+
+.team-socials svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ============================================================
+   TEAM PANEL FOOTER
+   ============================================================ */
+
+.team-footer {
+  position: relative;
+
+  flex-shrink: 0;
+
+  padding: 18px 25px;
+
+  border-top: 1px solid var(--panel-line);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  color: var(--text-dim);
+
+  font-family: "Satoshi", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: color 0.3s ease;
+}
+
+.team-back svg {
+  transition: transform 0.35s var(--ease);
+}
+
+.team-back:hover {
+  color: var(--teal);
+}
+
+.team-back:hover svg {
+  transform: translateX(-4px);
+}
+
+/* ============================================================
+   LIGHT MODE
+   ============================================================ */
+
+[data-theme="light"] .team-inner {
+  background: rgba(248, 250, 255, 0.96);
+  border-color: rgba(10, 18, 35, 0.13);
+}
+
+[data-theme="light"] .team-member {
+  background: rgba(255, 255, 255, 0.58);
+}
+
+[data-theme="light"] .team-member:hover {
+  background: rgba(15, 158, 135, 0.055);
+}
+
+[data-theme="light"] .team-skills span {
+  background: rgba(10, 18, 35, 0.03);
+}
+
+/* ============================================================
+   TABLET AND MOBILE
+   ============================================================ */
+
+@media (max-width: 1050px) {
+
+  #modal .modal-box {
+    transition:
+      transform 0.55s var(--ease),
+      opacity 0.4s ease;
+  }
+
+  #modal.team-open .modal-box {
+    transform: translateX(-110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .team-panel,
+  #modal.team-open .team-panel {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: min(100% - 32px, 580px);
+    height: min(88dvh, 750px);
+
+    margin: 0;
+
+    z-index: 10;
+
+    flex: none;
+
+    transform: translate(65%, -50%);
+
+    transition:
+      transform 0.6s var(--ease),
+      visibility 0s linear 0.6s;
+  }
+
+  #modal.team-open .team-panel {
+    transform: translate(-50%, -50%);
+
+    transition:
+      transform 0.6s var(--ease),
+      visibility 0s;
+  }
+
+  .team-inner {
+    width: 100%;
+    border-radius: 24px;
+  }
+
+  #modal.team-open .team-inner {
+    transition:
+      opacity 0.35s ease,
+      transform 0.5s var(--ease);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .team-header {
+    padding: 24px 20px 20px;
+  }
+
+  .team-heading {
+    font-size: 29px;
+  }
+
+  .team-list {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .team-member {
+    padding: 16px;
+  }
+
+  .team-avatar {
+    width: 46px;
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .team-member-name {
+    font-size: 17px;
+  }
+
+  .team-member-role {
+    font-size: 10px;
+  }
+
+  .team-member-bio {
+    font-size: 13px;
+  }
+
+  .team-close {
+    top: 16px;
+    right: 16px;
+  }
+
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .team-panel,
+  .team-inner,
+  #modal.team-open .team-panel,
+  #modal.team-open .team-inner,
+  #modal.team-open .team-member {
+    animation: none;
+    transition: none;
+  }
+
+  #modal.team-open .team-member {
+    opacity: 1;
+    transform: none;
+  }
+
 }
 
 </style>
@@ -1897,7 +2661,7 @@ html::-webkit-scrollbar-corner {
 
 <!-- ===== PROJECT MODAL ===== -->
 <div class="modal" id="modal">
-  <div class="modal-box">
+  <div class="modal-box" data-lenis-prevent>
     <button class="modal-close" id="modalClose" data-cursor>✕</button>
     <div class="modal-hero"><div class="ph" id="mHero"></div><h2 id="mTitle"></h2></div>
     <div class="modal-body">
@@ -1906,8 +2670,41 @@ html::-webkit-scrollbar-corner {
       <div class="modal-grid" id="mStats"></div>
       <div class="ptags" id="mTags" style="display:flex;gap:6px;flex-wrap:wrap"></div>
       <div class="modal-actions">
-        <a class="btn btn-primary" id="mDemo" data-cursor data-magnetic>Live demo ↗</a>
-        <a class="btn btn-ghost" id="mCode" data-cursor data-magnetic>Source code</a>
+        <a class="btn btn-primary"
+          id="mDemo"
+          data-cursor
+          data-magnetic>
+          Live demo ↗
+        </a>
+        <a class="btn btn-ghost"
+          id="mCode"
+          data-cursor
+          data-magnetic>
+          Source code
+        </a>
+        <!-- TEAM BUTTON -->
+        <button class="btn btn-ghost team-btn"
+                id="mTeam"
+                type="button"
+                aria-expanded="false"
+                aria-controls="teamPanel"
+                data-cursor
+                data-magnetic
+                hidden>
+          <svg width="19" height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Team
+        </button>
       </div>
     </div>
   </div>
@@ -2080,6 +2877,7 @@ const SKILLS=[
   {name:'Swift UI/UX',pct:75,tags:['iOS','App Dev','Leadership'],icon:'M6 2h12v4H6V2zm-2 6h16v12H4V8z'},
   {name:'Public Speaking',pct:85,tags:['Debate','Presenting','Communication'],icon:'M4 3h16v10H7l-3 3V3z'}
 ];
+
 const PROJECTS=[
   {id:'p1',cat:'robotics',tag:'AI AGENT',title:'J.A.R.V.I.S. AI',cls:'big',media:'ph jarvis',
    desc:'Inspired by Iron Man’s J.A.R.V.I.S., I built a personal AI assistant that responds to voice and text commands, automates everyday tasks, and answers questions.',
@@ -2088,18 +2886,224 @@ const PROJECTS=[
   {id:'p2',cat:'apps',tag:'iOS APP DEVELOPMENT',title:'StudentOS',cls:'',media:'ph v2',
    desc:'Developed during my co-op with the Career Education Council, StudentOS is an all-in-one student productivity app featuring assignment management, grade tracking, academic planning, and Google Classroom integration.',
    tags:['SwiftUI','Xcode','OAuth'],stats:[['153.5 hrs','Co-op Experience'],['1 Month','Co-op Duration'],['iOS','Platform']],demo:'#',demoLabel:'Try StudentOS ↗',code:'#',codeLabel:'Source code'},
-
+  
+   /* ============================================================
+   ICARUS
+   ============================================================ */
   {id:'p3',cat:'games',tag:'GAME DEVELOPMENT',title:'ICARUS',cls:'',media:'ph v3',
    desc:'Collaborated with a team to develop ICARUS for the DPCDSB Game Development Competition, combining creative design, programming, and interactive gameplay to bring our vision to life.',
-   tags:['Game Design','Programming','Teamwork'],stats:[['20 hrs','Time Invested'],['2026','Competition Year'],['Team','Development']],demo:'#',demoLabel:'Download game ↓',code:'#',codeLabel:'Source code'},
+   tags:['Game Design','Programming','Teamwork'],stats:[['20 hrs','Time Invested'],['2026','Competition Year'],['Team','Development']],demo:'#',demoLabel:'Download game ↓',code:'#',codeLabel:'Source code',
+   /* TEAM INFORMATION */
+   teamName:'ICARUS · DPCDSB Game Development 2026',
+   team:[
+     /* MEMBER 01 */
+     {
+       name:'Dhruv Singh',
+       role:'Game Developer',
+       photo:'nom.jpeg',
+
+       bio:'Contributed to the development of ICARUS through gameplay programming, game mechanics and collaborative problem-solving.',
+
+       skills:['Programming','Game Design','Testing'],
+
+       linkedin:'https://www.linkedin.com/in/dhruv-singh-a77557273/',
+       github:'https://github.com/GamerPro-958'
+     },
+     /* MEMBER 02 */
+     {
+       name:'Team Member 02',
+       role:'Gameplay Programmer',
+       photo:'',
+
+       bio:'Developed gameplay mechanics, player interactions and core game functionality.',
+
+       skills:['Programming','Game Logic','Debugging'],
+
+       linkedin:'',
+       github:''
+     },
+     /* MEMBER 03 */
+     {
+       name:'Team Member 03',
+       role:'Visual Designer',
+       photo:'',
+
+       bio:'Designed visual assets, characters and environments to establish the artistic identity of ICARUS.',
+
+       skills:['Digital Art','Animation','Asset Design'],
+
+       linkedin:'',
+       github:''
+     },
+     /* MEMBER 04 */
+     {
+       name:'Team Member 04',
+       role:'Level Designer',
+
+       photo:'',
+
+       bio:'Designed levels, gameplay progression and challenges to create an engaging player experience.',
+
+       skills:['Level Design','Creativity','Playtesting'],
+
+       linkedin:'',
+       github:''
+     }
+   ]
+  },
+  /* ============================================================
+     SKILLS ONTARIO 2027
+     ============================================================ */
 
   {id:'p4',cat:'robotics',tag:'AUTONOMOUS ROBOTICS',title:'Skills Ontario 2027',cls:'wide',media:'ph v2',
    desc:'Currently engineering an autonomous competition robot designed to locate, collect, and transfer pucks using a mecanum drivetrain, sensor-based navigation, and a custom mechanical intake and ejection system.',
-   tags:['TETRIX','C++','Mecanum','Sensors'],stats:[['4','Drive Wheels'],['2027','Competition Year'],['Active','Development Status']],demo:'#',demoLabel:'View gallery ↗',code:'#',codeLabel:'Source code'},
+   tags:['TETRIX','C++','Mecanum','Sensors'],stats:[['4','Drive Wheels'],['2027','Competition Year'],['Active','Development Status']],demo:'#',demoLabel:'View gallery ↗',code:'#',codeLabel:'Source code',
+   /* TEAM INFORMATION */
+   teamName:'Goetz Robotics 2026–27',
+   team:[
+     /* MEMBER 01 */
+     {
+       name:'Dhruv Singh',
+       role:'Autonomous Robotics Developer',
+       photo:'nom.jpeg',
 
+       bio:'Working on the autonomous robot’s mechanical design, puck collection mechanism, sensor integration and autonomous navigation system.',
+
+       skills:['C++','TETRIX','3D Modelling','Robotics'],
+
+       linkedin:'https://www.linkedin.com/in/dhruv-singh-a77557273/',
+       github:'https://github.com/GamerPro-958'
+     },
+     /* MEMBER 02 */
+     {
+       name:'Team Member 02',
+       role:'Mechanical Designer',
+       photo:'',
+
+       bio:'Responsible for designing and assembling the robot chassis, mecanum drivetrain and mechanical structures.',
+
+       skills:['CAD','Assembly','Prototyping'],
+
+       linkedin:'',
+       github:''
+     },
+     /* MEMBER 03 */
+     {
+       name:'Team Member 03',
+       role:'Software Developer',
+       photo:'',
+
+       bio:'Developing control algorithms, motor coordination and autonomous movement sequences for the competition.',
+
+       skills:['C++','Algorithms','Sensors'],
+
+       linkedin:'',
+       github:''
+     },
+     /* MEMBER 04 */
+     {
+       name:'Team Member 04',
+       role:'Electrical Systems Developer',
+       photo:'',
+
+       bio:'Working on motor connections, sensor integration, wiring management and electrical troubleshooting.',
+
+       skills:['Electronics','Wiring','Testing'],
+
+       linkedin:'',
+       github:''
+     },
+     /* MEMBER 05 */
+     {
+       name:'Team Member 05',
+       role:'Design and Fabrication',
+       photo:'',
+
+       bio:'Supporting mechanical fabrication, component development and performance testing throughout the engineering process.',
+
+       skills:['Fabrication','Design','Testing'],
+
+       linkedin:'',
+       github:''
+     }
+   ]
+  },
+    /* ============================================================
+     SKILLS ONTARIO 2026
+     ============================================================ */
   {id:'p5',cat:'robotics',tag:'COMPETITION ROBOTICS',title:'Skills Ontario 2026',cls:'',media:'ph v3',
    desc:'Designed, modelled, and built a servo-controlled robotic arm for the Skills Ontario Robotics qualifiers, integrating mechanical assembly, 3D modelling, and C++ programming to control arm movements.',
-   tags:['C++','Servos','3D CAD'],stats:[['30 hrs','Time Invested'],['2026','Competition Year'],['Qualifiers','Competition Stage']],demo:'#',demoLabel:'View gallery ↗',code:'#',codeLabel:'Source code'},
+   tags:['C++','Servos','3D CAD'],stats:[['30 hrs','Time Invested'],['2026','Competition Year'],['Qualifiers','Competition Stage']],demo:'#',demoLabel:'View gallery ↗',code:'#',codeLabel:'Source code',
+   /* TEAM INFORMATION */
+   teamName:'Goetz Robotics 2025–26',
+   team:[
+     /* MEMBER 01 */
+     {
+       name:'Dhruv Singh',
+       role:'Robotic Arm Builder & Servo Specialist',
+       photo:'nom.jpeg',
+
+       bio:'Designed, 3D modelled and assembled the robotic arm, integrating servo motors and C++ programming to control its movements and object manipulation.',
+
+       skills:['C++','Servo Motors','3D Modelling','Assembly'],
+
+       linkedin:'https://www.linkedin.com/in/dhruv-singh-a77557273/',
+       github:'https://github.com/GamerPro-958'
+     },
+     /* MEMBER 02 */
+     {
+       name:'Team Member 02',
+       role:'Mechanical Designer',
+       photo:'',
+
+       bio:'Designed and assembled the robot chassis, drivetrain and supporting mechanical structures.',
+
+       skills:['Mechanical Design','CAD','Assembly'],
+
+       linkedin:'',
+       github:''
+     },
+     /* MEMBER 03 */
+     {
+       name:'Team Member 03',
+       role:'Robot Programmer',
+       photo:'',
+
+       bio:'Developed robot movement controls, motor coordination and software integration for competition tasks.',
+
+       skills:['C++','Motor Control','Debugging'],
+
+       linkedin:'',
+       github:''
+     },
+     /* MEMBER 04 */
+     {
+       name:'Team Member 04',
+       role:'Electrical Systems Specialist',
+       photo:'',
+
+       bio:'Managed electrical connections, motor wiring, controller integration and hardware troubleshooting.',
+
+       skills:['Electronics','Wiring','Hardware'],
+
+       linkedin:'',
+       github:''
+     },
+     /* MEMBER 05 */
+     {
+       name:'Team Member 05',
+       role:'Robot Driver & Testing',
+       photo:'',
+
+       bio:'Conducted performance testing, practised competition manoeuvres and identified opportunities to improve robot reliability.',
+
+       skills:['Robot Control','Testing','Strategy'],
+
+       linkedin:'',
+       github:''
+     }
+   ]
+  },
 
   {id:'p6',cat:'web',tag:'WEB DEVELOPMENT',title:'Personal Portfolio',cls:'',media:'ph',
    desc:'Designed and developed an interactive portfolio to showcase my engineering journey through real-time 3D graphics, smooth scrolling, custom animations, and a functional command-line interface.',
@@ -2223,36 +3227,21 @@ function setupHorizontal() {
   // Prevent duplicate initialization
   if (section.dataset.cfReady) return;
   section.dataset.cfReady = 'true';
-
   /* ==========================================================
      PROJECT ORDER
      ========================================================== */
-
   const projectOrder = [
     'p1', // J.A.R.V.I.S.
     'p4', // Skills Ontario 2027
-    'p7', // Line-Following Robot
-    'p6', // Personal Portfolio
     'p5', // Skills Ontario 2026
     'p3', // ICARUS
     'p2'  // StudentOS
   ];
-
   const projects = projectOrder
     .map(id => PROJECTS.find(project => project.id === id))
     .filter(Boolean);
-
-  // Include any additional projects automatically
-  PROJECTS.forEach(project => {
-    if (!projects.includes(project)) {
-      projects.push(project);
-    }
-  });
-
   const count = projects.length;
-
   if (!count) return;
-
   totalCounter.textContent = String(count).padStart(2, '0');
 
   /* ==========================================================
@@ -3105,9 +4094,429 @@ $$('#filters .filter-btn').forEach(b=>b.addEventListener('click',()=>{
   });
   if(window.ScrollTrigger)ScrollTrigger.refresh();
 }));
+/* ============================================================
+   PROJECT TEAM PANEL SYSTEM
+   ============================================================ */
+
+const teamModal = document.getElementById('modal');
+
+const teamButton = document.getElementById('mTeam');
+
+const teamProjectBox = teamModal.querySelector('.modal-box');
+
+const teamMobileQuery = window.matchMedia(
+  '(max-width: 1050px)'
+);
+
+let currentTeamProject = null;
+
+/* ============================================================
+   CREATE TEAM PANEL AUTOMATICALLY
+   ============================================================ */
+
+const teamPanel = document.createElement('aside');
+
+teamPanel.id = 'teamPanel';
+
+teamPanel.className = 'team-panel';
+
+teamPanel.setAttribute('aria-hidden', 'true');
+
+teamPanel.setAttribute('aria-labelledby', 'teamHeading');
+
+teamPanel.inert = true;
+
+teamPanel.innerHTML = `
+
+  <div class="team-inner">
+
+    <div class="team-header">
+
+      <div class="team-eyebrow">
+        Behind the build
+      </div>
+
+      <h2 class="team-heading" id="teamHeading">
+        Meet the team.
+      </h2>
+
+      <p class="team-subtitle" id="teamSubtitle"></p>
+
+      <div class="team-count" id="teamCount"></div>
+
+      <button class="team-close"
+              id="teamClose"
+              type="button"
+              aria-label="Close team panel"
+              data-cursor>
+
+        <svg width="17" height="17"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round">
+
+          <path d="M18 6L6 18"/>
+          <path d="M6 6L18 18"/>
+
+        </svg>
+
+      </button>
+
+    </div>
+
+    <div class="team-list"
+         id="teamList"
+         data-lenis-prevent>
+    </div>
+
+    <div class="team-footer">
+
+      <button class="team-back"
+              id="teamBack"
+              type="button"
+              data-cursor>
+
+        <svg width="17" height="17"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+          <path d="M19 12H5"/>
+          <path d="M12 19L5 12L12 5"/>
+
+        </svg>
+
+        Back to project
+
+      </button>
+
+    </div>
+
+  </div>
+
+`;
+
+/* Add beside existing modal card */
+
+teamModal.appendChild(teamPanel);
+
+const teamList = document.getElementById('teamList');
+
+const teamSubtitle = document.getElementById('teamSubtitle');
+
+const teamCount = document.getElementById('teamCount');
+
+const teamClose = document.getElementById('teamClose');
+
+const teamBack = document.getElementById('teamBack');
+
+/* ============================================================
+   SOCIAL MEDIA ICONS
+   ============================================================ */
+
+const teamSocialIcons = {
+
+  linkedin: `
+
+    <svg viewBox="0 0 24 24"
+         fill="currentColor">
+
+      <path d="M20.45 20.45h-3.56v-5.57
+      c0-1.33-.03-3.04-1.85-3.04
+      -1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42
+      v1.56h.05c.47-.9 1.64-1.85 3.37-1.85
+      3.6 0 4.27 2.37 4.27 5.46v6.28z
+      M5.32 7.43a2.06 2.06 0 1 1 0-4.12
+      2.06 2.06 0 0 1 0 4.12z
+      M7.1 20.45H3.54V9H7.1v11.45z"/>
+
+    </svg>
+
+  `,
+
+  github: `
+
+    <svg viewBox="0 0 24 24"
+         fill="currentColor">
+
+      <path d="M12 2C6.48 2 2 6.58 2 12.23
+      c0 4.52 2.87 8.35 6.84 9.71
+      .5.09.68-.22.68-.49v-1.91
+      c-2.78.62-3.37-1.37-3.37-1.37
+      -.45-1.18-1.11-1.5-1.11-1.5
+      -.91-.64.07-.62.07-.62
+      1 .07 1.53 1.06 1.53 1.06
+      .89 1.57 2.34 1.12 2.91.86
+      .09-.66.35-1.12.63-1.38
+      -2.22-.26-4.56-1.14-4.56-5.06
+      0-1.12.39-2.03 1.03-2.75
+      -.1-.26-.45-1.3.1-2.71
+      0 0 .84-.28 2.75 1.05
+      A9.3 9.3 0 0 1 12 6.78
+      c.85 0 1.71.12 2.5.34
+      1.91-1.33 2.75-1.05 2.75-1.05
+      .55 1.41.2 2.45.1 2.71
+      .64.72 1.03 1.63 1.03 2.75
+      0 3.93-2.34 4.79-4.57 5.05
+      .36.32.68.94.68 1.9v2.97
+      c0 .27.18.59.69.49
+      A10.24 10.24 0 0 0 22 12.23
+      C22 6.58 17.52 2 12 2z"/>
+
+    </svg>
+
+  `
+
+};
+
+/* ============================================================
+   GENERATE MEMBER INITIALS
+   ============================================================ */
+
+function getTeamInitials(name) {
+
+  const words = name.trim().split(/\s+/);
+
+  if (words.length === 1) {
+
+    return words[0].slice(0, 2).toUpperCase();
+
+  }
+
+  return (
+    words[0].charAt(0) +
+    words[words.length - 1].charAt(0)
+  ).toUpperCase();
+
+}
+
+/* ============================================================
+   CREATE SOCIAL LINKS
+   ============================================================ */
+
+function createTeamSocial(type, url, name) {
+
+  if (!url) return null;
+
+  try {
+
+    const parsedURL = new URL(url);
+
+    if (parsedURL.protocol !== 'https:') return null;
+
+    const link = document.createElement('a');
+
+    link.href = parsedURL.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+
+    link.setAttribute('data-cursor', '');
+
+    link.setAttribute(
+      'aria-label',
+      name + ' on ' + type
+    );
+
+    link.innerHTML = teamSocialIcons[type];
+
+    return link;
+
+  } catch {
+
+    return null;
+
+  }
+
+}
+
+/* ============================================================
+   GENERATE INDIVIDUAL MEMBER CARDS
+   ============================================================ */
+
+function renderTeamMembers(project) {
+
+  teamList.replaceChildren();
+
+  teamSubtitle.textContent =
+    project.teamName || project.title;
+
+  teamCount.textContent =
+    project.team.length +
+    (project.team.length === 1 ? ' Member' : ' Members');
+
+  project.team.forEach((member, index) => {
+
+    const card = document.createElement('article');
+
+    card.className = 'team-member';
+
+    card.style.setProperty(
+      '--member-index',
+      Math.min(index, 8)
+    );
+
+    card.innerHTML = `
+
+      <div class="team-member-top">
+
+        <div class="team-avatar"></div>
+
+        <div class="team-member-info">
+
+          <h4 class="team-member-name"></h4>
+
+          <div class="team-member-role"></div>
+
+        </div>
+
+      </div>
+      <p class="team-member-bio"></p>
+      <div class="team-skills"></div>
+      <div class="team-socials"></div>
+    `;
+    /* Name */
+    card.querySelector('.team-member-name').textContent =
+      member.name;
+    /* Role */
+    card.querySelector('.team-member-role').textContent =
+      member.role || '';
+    /* Biography */
+    card.querySelector('.team-member-bio').textContent =
+      member.bio || '';
+    /* Profile picture and initials */
+    const avatar = card.querySelector('.team-avatar');
+    avatar.textContent = getTeamInitials(member.name);
+    if (member.photo) {
+      const image = document.createElement('img');
+      image.alt = '';
+      image.addEventListener('error', () => {
+        image.remove();
+      });
+      image.src = member.photo;
+      avatar.appendChild(image);
+    }
+    /* Technology badges */
+    const skillsContainer =
+      card.querySelector('.team-skills');
+    (member.skills || []).forEach(skill => {
+      const badge = document.createElement('span');
+      badge.textContent = skill;
+      skillsContainer.appendChild(badge);
+    });
+    /* Social media links */
+    const socials =
+      card.querySelector('.team-socials');
+    const linkedin = createTeamSocial(
+      'linkedin',
+      member.linkedin,
+      member.name
+    );
+    const github = createTeamSocial(
+      'github',
+      member.github,
+      member.name
+    );
+    if (linkedin) socials.appendChild(linkedin);
+    if (github) socials.appendChild(github);
+    teamList.appendChild(card);
+  });
+  teamList.scrollTop = 0;
+}
+/* ============================================================
+   PREPARE TEAM BUTTON WHEN PROJECT OPENS
+   ============================================================ */
+function prepareProjectTeam(project) {
+  closeTeamPanel(false);
+  currentTeamProject = project;
+  const hasTeam =
+    Array.isArray(project.team) &&
+    project.team.length > 0;
+  teamButton.hidden = !hasTeam;
+  if (hasTeam) {
+    renderTeamMembers(project);
+  } else {
+    teamList.replaceChildren();
+  }
+}
+function openTeamPanel() {
+  if (
+    !currentTeamProject ||
+    !currentTeamProject.team?.length
+  ) return;
+  teamPanel.inert = false;
+  teamPanel.setAttribute('aria-hidden', 'false');
+  teamModal.classList.add('team-open');
+  teamButton.classList.add('active');
+  teamButton.setAttribute('aria-expanded', 'true');
+  teamList.scrollTop = 0;
+  // Disable hidden project controls on mobile
+  teamProjectBox.inert = teamMobileQuery.matches;
+  requestAnimationFrame(() => {
+    if (teamModal.classList.contains('team-open')) {
+      teamClose.focus({
+        preventScroll: true
+      });
+    }
+  });
+}
+function closeTeamPanel(restoreFocus = true) {
+  const wasOpen =
+    teamModal.classList.contains('team-open');
+  teamProjectBox.inert = false;
+  if (wasOpen && restoreFocus && !teamButton.hidden) {
+    teamButton.focus({
+      preventScroll: true
+    });
+  }
+  teamModal.classList.remove('team-open');
+  teamButton.classList.remove('active');
+  teamButton.setAttribute('aria-expanded', 'false');
+  teamPanel.inert = true;
+  teamPanel.setAttribute('aria-hidden', 'true');
+}
+/* ============================================================
+   BUTTON CONTROLS
+   ============================================================ */
+teamButton.addEventListener('click', () => {
+  if (teamModal.classList.contains('team-open')) {
+    closeTeamPanel();
+  } else {
+    openTeamPanel();
+  }
+});
+teamClose.addEventListener('click', () => {
+  closeTeamPanel();
+});
+teamBack.addEventListener('click', () => {
+  closeTeamPanel();
+});
+document.addEventListener('keydown', e => {
+  if (
+    e.key === 'Escape' &&
+    teamModal.classList.contains('team-open')
+  ) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    closeTeamPanel();
+  }
+}, true);
+/* ============================================================
+   HANDLE SCREEN RESIZING
+   ============================================================ */
+teamMobileQuery.addEventListener('change', () => {
+  if (teamModal.classList.contains('team-open')) {
+    teamProjectBox.inert = teamMobileQuery.matches;
+  }
+});
 
 /* modal */
 function openModal(p){
+  prepareProjectTeam(p);
   $('#mTitle').textContent=p.title; $('#mCat').textContent=p.tag; $('#mDesc').textContent=p.desc;
   $('#mHero').className=p.media; $('#mHero').style.cssText='position:absolute;inset:0';
   $('#mTags').innerHTML=p.tags.map(t=>`<span style="font-size:11px;font-family:JetBrains Mono;padding:5px 12px;border-radius:30px;background:rgba(255,255,255,.05);border:1px solid var(--panel-line);color:var(--text-dim)">${t}</span>`).join('');
@@ -3129,7 +4538,7 @@ function openModal(p){
   $('#mCode').rel = 'noopener noreferrer';
   $('#modal').classList.add('open'); lenis&&lenis.stop();
 }
-function closeModal(){$('#modal').classList.remove('open');lenis&&lenis.start();}
+function closeModal(){closeTeamPanel(false);$('#modal').classList.remove('open');lenis&&lenis.start();}
 $('#modalClose').addEventListener('click',closeModal);
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
 
