@@ -307,7 +307,9 @@ section{position:relative;z-index:2;padding:120px clamp(20px,5vw,60px)}
    ============================================================ */
 .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:60px}
 .skill .skill-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.skill .skill-top h4{font-size:17px;font-family:"Satoshi";font-weight:700}
+.skill .skill-top h4{font-size:17px;font-family:"Clash Display";font-weight:700;color: #c8cdda;text-shadow: none;white-space: nowrap;margin: 0;transition: color 0.3s var(--ease);}
+.skill:hover .skill-top h4 {color: var(--teal);}
+[data-theme="light"] .skill .skill-top h4 {color: #303649;}
 .skill .pct{font-family:"JetBrains Mono";font-size:13px;color:var(--teal)}
 .skill .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(45,226,198,.1);
   color:var(--teal);margin-bottom:16px;transition:transform .4s var(--ease)}
@@ -582,21 +584,955 @@ footer{position:relative;z-index:2;padding:80px clamp(20px,5vw,60px) 50px;border
 .m-menu a:hover{color:var(--teal)}
 .m-close{position:absolute;top:30px;right:24px;font-size:30px}
 
+/* background images for project placeholders */
 .ph.jarvis {
   background: url('images/jarvis.jpg') center/cover no-repeat;
 }
-
 .ph.robotics {
   background: url('images/robotics.jpg') center/cover no-repeat;
 }
-
 .ph.studentos {
   background: url('images/studentos.png') center/cover no-repeat;
 }
-
 .ph.game {
   background: url('images/game.jpg') center/cover no-repeat;
 }
+/* FLOATING MUSIC BUTTON */
+.music-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(18, 22, 33, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(45, 226, 198, 0.25);
+  color: var(--teal);
+  display: grid;
+  place-items: center;
+  z-index: 9000;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: all 0.4s var(--ease);
+}
+.music-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.music-btn:hover {
+  background: rgba(45, 226, 198, 0.12);
+  border-color: var(--teal);
+  box-shadow: 0 0 25px rgba(45, 226, 198, 0.25);
+  transform: scale(1.1);
+}
+.music-btn:active {
+  transform: scale(0.92);
+}
+.music-btn svg {
+  width: 21px;
+  height: 21px;
+}
+.music-btn.muted {
+  color: var(--text-dim);
+  border-color: var(--panel-line-strong);
+}
+[data-theme="light"] .music-btn {
+  background: rgba(255, 255, 255, 0.7);
+}
+@media (max-width: 600px) {
+  .music-btn {
+    bottom: 18px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+  }
+}
+/* Hide music button while scrolling */
+.music-btn.visible.scrolling {
+  opacity: 0;
+  transform: translateY(100px);
+  pointer-events: none;
+}
+.music-btn {
+  transition:
+    transform 0.55s var(--ease),
+    opacity 0.35s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    visibility 0.3s ease;
+}
+/* ========================================
+              CUSTOM SCROLLBAR
+   ======================================== */
+/* Main scrollbar */
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+/* Scrollbar background */
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* Teal to purple gradient */
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #2de2c6 0%,
+    #3b82f6 50%,
+    #7c6cff 100%
+  );
+
+  border-radius: 100px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+/* Hover effect */
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #7ff3e0,
+    #60a5fa,
+    #a78bfa
+  );
+
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 0 0 12px rgba(45, 226, 198, 0.5);
+}
+/* While dragging */
+html::-webkit-scrollbar-thumb:active {
+  background: var(--teal);
+  background-clip: padding-box;
+}
+/* Remove default arrows */
+html::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+html::-webkit-scrollbar-corner {
+  background: var(--bg);
+}
+.modal-box::-webkit-scrollbar,
+textarea::-webkit-scrollbar,
+#cmdkList::-webkit-scrollbar {
+  width: 5px;
+}
+.modal-box::-webkit-scrollbar-track,
+textarea::-webkit-scrollbar-track,
+#cmdkList::-webkit-scrollbar-track {
+  background: transparent;
+}
+.modal-box::-webkit-scrollbar-thumb,
+textarea::-webkit-scrollbar-thumb,
+#cmdkList::-webkit-scrollbar-thumb {
+  background: rgba(45, 226, 198, 0.35);
+  border-radius: 100px;
+}
+.modal-box::-webkit-scrollbar-thumb:hover,
+textarea::-webkit-scrollbar-thumb:hover,
+#cmdkList::-webkit-scrollbar-thumb:hover {
+  background: var(--teal);
+}
+html[data-theme="light"]::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #0f9e87,
+    #3b82f6,
+    #6a4bff
+  );
+  background-clip: padding-box;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--teal) var(--bg);
+  }
+  .modal-box,
+  textarea,
+  #cmdkList {
+    scrollbar-width: thin;
+    scrollbar-color: var(--teal) transparent;
+  }
+}
+html::-webkit-scrollbar {
+  background: transparent;
+}
+html::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.term-body {
+  overscroll-behavior: contain;
+}
+
+/* ============================================================
+   3D COVERFLOW PROJECT SHOWCASE
+   ============================================================ */
+
+#showcase {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 650px;
+  padding: clamp(90px, 12vh, 125px) 0 30px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  isolation: isolate;
+}
+
+/* ============================================================
+   HEADING
+   ============================================================ */
+
+#showcase .cf-heading {
+  width: min(90%, 1240px);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  position: relative;
+  z-index: 10;
+}
+
+.cf-heading .section-title {
+  margin: 12px 0 0;
+  font-size: clamp(42px, 4.5vw, 76px);
+}
+
+/* Project counter */
+
+.cf-counter {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  color: var(--text-faint);
+  margin-bottom: 12px;
+}
+
+#cfCurrent {
+  font-size: 24px;
+  color: var(--teal);
+  font-weight: 500;
+}
+
+.cf-divider {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--teal),
+    var(--violet)
+  );
+  opacity: 0.65;
+}
+
+/* ============================================================
+   CAROUSEL STAGE
+   ============================================================ */
+
+.cf-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 61vh, 680px);
+  margin: 12px auto;
+  display: grid;
+  place-items: center;
+  perspective: 1600px;
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+  flex-shrink: 1;
+}
+
+.cf-stage:active {
+  cursor: grabbing;
+}
+
+.cf-stage:focus-visible {
+  outline: 1px solid var(--teal);
+  outline-offset: -5px;
+}
+
+/* Ambient glow behind carousel */
+
+.cf-ambient {
+  position: absolute;
+  width: 70%;
+  height: 80%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 35% 50%,
+      rgba(45, 226, 198, 0.08),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 70% 50%,
+      rgba(124, 108, 255, 0.09),
+      transparent 65%
+    );
+
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+/* Background glass container */
+
+.cf-glass {
+  position: absolute;
+  width: 82%;
+  max-width: 1550px;
+  height: 73%;
+  border-radius: 36px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.008)
+  );
+
+  border: 1px solid var(--panel-line);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    0 25px 80px rgba(0, 0, 0, 0.14);
+
+  pointer-events: none;
+}
+
+/* ============================================================
+   3D TRACK
+   ============================================================ */
+
+.cf-track {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* ============================================================
+   PROJECT CARDS
+   ============================================================ */
+
+.cf-card {
+  position: absolute;
+  width: clamp(275px, 22vw, 405px);
+  height: min(90%, 540px);
+
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: left;
+
+  border-radius: 24px;
+  overflow: hidden;
+
+  background: var(--bg-2);
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  transform-origin: center center;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  will-change: transform, opacity, filter;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.4);
+
+  transition:
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+/* Project background image */
+
+.cf-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  transition: transform 0.8s var(--ease);
+
+  pointer-events: none;
+}
+
+/* Dark cinematic overlay */
+
+.cf-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(4, 6, 12, 0.04) 0%,
+    rgba(4, 6, 12, 0.08) 30%,
+    rgba(4, 6, 12, 0.65) 62%,
+    rgba(4, 6, 12, 0.96) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* Subtle inner border */
+
+.cf-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+
+  border-radius: inherit;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  pointer-events: none;
+}
+
+/* Active card */
+
+.cf-card.active {
+  border-color: rgba(45, 226, 198, 0.38);
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    0 0 30px rgba(45, 226, 198, 0.08),
+    0 0 60px rgba(124, 108, 255, 0.07);
+}
+
+.cf-card.active:hover {
+  border-color: rgba(45, 226, 198, 0.65);
+}
+
+.cf-card.active:hover .cf-image {
+  transform: scale(1.07);
+}
+
+/* ============================================================
+   CARD CONTENT
+   ============================================================ */
+
+.cf-content {
+  position: relative;
+  z-index: 3;
+  padding: clamp(18px, 1.6vw, 30px);
+  width: 100%;
+  color: #eef1fb;
+  pointer-events: none;
+}
+
+.cf-category {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #2de2c6;
+  margin-bottom: 11px;
+}
+
+.cf-title {
+  display: block;
+  font-family: "Clash Display", sans-serif;
+  font-size: clamp(23px, 1.9vw, 34px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #eef1fb;
+  margin: 0;
+}
+
+/* Only display description on active card */
+
+.cf-details {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.35s ease,
+    max-height 0.5s var(--ease),
+    transform 0.5s var(--ease);
+}
+
+.cf-card.active .cf-details {
+  opacity: 1;
+  max-height: 190px;
+  transform: translateY(0);
+}
+
+.cf-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  margin: 13px 0 17px;
+
+  font-family: "Satoshi", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #b2bbce;
+}
+
+/* Technology badges */
+
+.cf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cf-tags span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: #bec7da;
+
+  padding: 5px 9px;
+  border-radius: 100px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================================
+   CARD OPEN BUTTON
+   ============================================================ */
+
+.cf-open {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 5;
+
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: rgba(10, 14, 25, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  color: #ffffff;
+
+  opacity: 0;
+  transform: translateY(6px);
+
+  transition: all 0.4s var(--ease);
+
+  pointer-events: none;
+}
+
+.cf-card.active .cf-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cf-card.active:hover .cf-open {
+  color: #2de2c6;
+  border-color: #2de2c6;
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   NAVIGATION ARROWS
+   ============================================================ */
+
+.cf-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 50%;
+  z-index: 100;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--teal);
+
+  background: var(--panel);
+  border: 1px solid rgba(45, 226, 198, 0.28);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.25),
+    0 0 20px rgba(45, 226, 198, 0.06);
+
+  transition:
+    transform 0.35s var(--ease),
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+
+  cursor: pointer;
+}
+
+.cf-prev {
+  left: 4%;
+}
+
+.cf-next {
+  right: 4%;
+}
+
+.cf-arrow:hover {
+  transform: translateY(-50%) scale(1.12);
+
+  background: rgba(45, 226, 198, 0.12);
+  border-color: var(--teal);
+
+  box-shadow:
+    0 0 25px rgba(45, 226, 198, 0.2);
+}
+
+.cf-arrow:active {
+  transform: translateY(-50%) scale(0.93);
+}
+
+/* ============================================================
+   BOTTOM NAVIGATION
+   ============================================================ */
+
+.cf-bottom {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+
+  position: relative;
+  z-index: 10;
+}
+
+.cf-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.cf-dot {
+  position: relative;
+  width: 20px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.cf-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 20px;
+
+  background: var(--text-faint);
+  opacity: 0.5;
+
+  transition: all 0.45s var(--ease);
+}
+
+.cf-dot.active {
+  width: 38px;
+}
+
+.cf-dot.active::before {
+  width: 30px;
+  height: 7px;
+  opacity: 1;
+
+  background: linear-gradient(
+    90deg,
+    var(--teal),
+    var(--violet)
+  );
+
+  box-shadow:
+    0 0 12px rgba(45, 226, 198, 0.2);
+}
+
+.cf-dot:hover::before {
+  opacity: 1;
+  background: var(--teal);
+}
+
+/* Scroll instruction */
+
+.cf-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  color: var(--text-dim);
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+
+  letter-spacing: 0.04em;
+}
+
+.cf-hint svg {
+  color: var(--teal);
+  animation: cfHintMove 2.4s ease-in-out infinite;
+}
+
+@keyframes cfHintMove {
+  0%, 100% {
+    transform: translateX(-4px);
+  }
+
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+/* Screen reader text */
+
+.cf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ============================================================
+   LIGHT MODE
+   ============================================================ */
+
+[data-theme="light"] .cf-glass {
+  background: rgba(255, 255, 255, 0.32);
+  border-color: rgba(20, 30, 60, 0.1);
+}
+
+[data-theme="light"] .cf-card {
+  background: #101522;
+  box-shadow: 0 18px 45px rgba(20, 30, 60, 0.18);
+}
+
+[data-theme="light"] .cf-arrow {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 1024px) {
+
+  .cf-card {
+    width: 290px;
+  }
+
+  .cf-arrow {
+    width: 48px;
+    height: 48px;
+  }
+
+  .cf-prev {
+    left: 3%;
+  }
+
+  .cf-next {
+    right: 3%;
+  }
+
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 760px) {
+
+  #showcase {
+    height: auto;
+    min-height: 0;
+    padding: 90px 0 70px;
+  }
+
+  #showcase .cf-heading {
+    width: 88%;
+  }
+
+  .cf-heading .section-title {
+    font-size: clamp(32px, 8vw, 46px);
+  }
+
+  .cf-heading .eyebrow {
+    font-size: 10px;
+  }
+
+  .cf-counter {
+    gap: 8px;
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  #cfCurrent {
+    font-size: 17px;
+  }
+
+  .cf-divider {
+    width: 20px;
+  }
+
+  .cf-stage {
+    height: clamp(395px, 65svh, 560px);
+    margin: 15px auto;
+  }
+
+  .cf-card {
+    width: min(72vw, 330px);
+    height: 88%;
+    border-radius: 19px;
+  }
+
+  .cf-glass {
+    width: 94%;
+    border-radius: 24px;
+  }
+
+  .cf-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .cf-arrow svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .cf-prev {
+    left: 1.5%;
+  }
+
+  .cf-next {
+    right: 1.5%;
+  }
+
+  .cf-content {
+    padding: 20px;
+  }
+
+  .cf-title {
+    font-size: 24px;
+  }
+
+  .cf-description {
+    font-size: 13px;
+  }
+
+  .cf-category {
+    font-size: 9px;
+  }
+
+  .cf-hint {
+    font-size: 10px;
+  }
+
+}
+
+/* Short desktop screens */
+
+@media (min-width: 761px) and (max-height: 750px) {
+
+  #showcase {
+    min-height: 0;
+    padding: 82px 0 14px;
+  }
+
+  .cf-heading .section-title {
+    font-size: 42px;
+  }
+
+  .cf-stage {
+    height: 58vh;
+    min-height: 0;
+  }
+
+  .cf-content {
+    padding: 18px;
+  }
+
+  .cf-description {
+    -webkit-line-clamp: 2;
+    margin: 8px 0 12px;
+  }
+
+  .cf-bottom {
+    gap: 6px;
+  }
+
+}
+@media (prefers-reduced-motion: reduce) {
+
+  .cf-card,
+  .cf-details,
+  .cf-image,
+  .cf-arrow,
+  .cf-dot::before {
+    transition: none;
+  }
+
+  .cf-hint svg {
+    animation: none;
+  }
+}
+
 </style>
 </head>
 <body class="is-loading">
@@ -661,7 +1597,7 @@ footer{position:relative;z-index:2;padding:80px clamp(20px,5vw,60px) 50px;border
 <section class="hero" id="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <div class="hero-status"><span class="live"></span> High school junior · Class of 2027</div>
+      <div class="hero-status"><span class="live"></span> High school senior · Class of 2027</div>
       <h1>
         <span class="line"><span style="animation-delay:.1s">Building</span></span>
         <span class="line"><span class="grad" style="animation-delay:.22s">cool stuff,</span></span>
@@ -753,32 +1689,120 @@ footer{position:relative;z-index:2;padding:80px clamp(20px,5vw,60px) 50px;border
   </div>
 </section>
 
-<!-- ===== HORIZONTAL SHOWCASE ===== -->
+<!-- ===== 3D PROJECT SHOWCASE ===== -->
+
 <section id="showcase" class="showcase">
-  <div class="wrap">
-    <div class="reveal"><span class="eyebrow">Featured · projects</span></div>
-    <h2 class="section-title reveal reveal-d1">A closer look.</h2>
-  </div>
-  <div class="hs-viewport" id="hsViewport">
-    <div class="hs-track" id="hsTrack">
-      <article class="hs-panel">
-        <div class="hs-media ph jarvis"></div>
-        <div class="hs-info"><span class="cat">01 — AI Agent</span><h3>J.A.R.V.I.S. AI</h3><p>Inspired by Iron Man’s J.A.R.V.I.S., I built a personal AI assistant that responds to voice and text commands, automates tasks, and answers everyday questions.</p><div class="ptags"><span>Python</span><span>Java</span><span>HTML</span><span>CSS</span></div></div>
-      </article>
-      <article class="hs-panel">
-        <div class="hs-media ph v2"></div>
-        <div class="hs-info"><span class="cat">02 — Game</span><h3>Tic-Tac-Toe AI</h3><p>A Python game with a computer opponent that never loses. The first time I made an algorithm and it felt like magic.</p><div class="ptags"><span>Python</span><span>Minimax</span><span>Logic</span></div></div>
-      </article>
-      <article class="hs-panel">
-        <div class="hs-media ph v3"></div>
-        <div class="hs-info"><span class="cat">03 — Robotics</span><h3>Club Line-Follower Bot</h3><p>A robot our club built that follows a line using sensors. I wrote the Arduino code for our regional competition.</p><div class="ptags"><span>Arduino</span><span>C++</span><span>Sensors</span></div></div>
-      </article>
-      <article class="hs-panel">
-        <div class="hs-media ph"></div>
-        <div class="hs-info"><span class="cat">04 — Science</span><h3>Science Fair Project</h3><p>Testing which materials block the most WiFi signal. Lots of graphs, lots of fun, and a first-place ribbon.</p><div class="ptags"><span>Research</span><span>Data</span><span>Graphs</span></div></div>
-      </article>
+
+  <div class="wrap cf-heading">
+
+    <div>
+      <span class="eyebrow">
+        04 / FEATURED PROJECTS
+      </span>
+
+      <h2 class="section-title">
+        A closer look.
+      </h2>
     </div>
+
+    <div class="cf-counter">
+      <span id="cfCurrent">01</span>
+      <span class="cf-divider"></span>
+      <span id="cfTotal">07</span>
+    </div>
+
   </div>
+
+  <div class="cf-stage"
+       id="cfStage"
+       role="region"
+       aria-label="Featured projects"
+       aria-roledescription="carousel"
+       tabindex="0">
+
+    <!-- Ambient background -->
+    <div class="cf-ambient"></div>
+
+    <!-- Glass panel -->
+    <div class="cf-glass"></div>
+
+    <!-- Automatically generated project cards -->
+    <div class="cf-track" id="cfTrack"></div>
+
+    <!-- Previous button -->
+    <button class="cf-arrow cf-prev"
+            id="cfPrev"
+            aria-label="Previous project"
+            data-cursor>
+
+      <svg width="25" height="25"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.7"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+        <path d="M19 12H5"/>
+        <path d="M12 19L5 12L12 5"/>
+
+      </svg>
+
+    </button>
+
+    <!-- Next button -->
+    <button class="cf-arrow cf-next"
+            id="cfNext"
+            aria-label="Next project"
+            data-cursor>
+
+      <svg width="25" height="25"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.7"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+        <path d="M5 12H19"/>
+        <path d="M12 5L19 12L12 19"/>
+
+      </svg>
+
+    </button>
+
+  </div>
+
+  <!-- Bottom navigation -->
+  <div class="cf-bottom">
+
+    <div class="cf-dots" id="cfDots"></div>
+
+    <div class="cf-hint">
+
+      <svg width="18" height="18"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.5"
+           stroke-linecap="round">
+
+        <path d="M3 12H21"/>
+        <path d="M7 8L3 12L7 16"/>
+        <path d="M17 8L21 12L17 16"/>
+
+      </svg>
+
+      <span>Scroll or drag to explore</span>
+
+    </div>
+
+    <span id="cfStatus"
+          class="cf-sr"
+          aria-live="polite"></span>
+
+  </div>
+
 </section>
 
 <!-- ===== SERVICES ===== -->
@@ -821,7 +1845,7 @@ footer{position:relative;z-index:2;padding:80px clamp(20px,5vw,60px) 50px;border
     <div class="terminal-wrap reveal reveal-d3">
       <div class="terminal" id="terminal" data-cursor>
         <div class="term-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">dhruv@portfolio: ~</span></div>
-        <div class="term-body" id="termBody">
+        <div class="term-body" id="termBody" data-lenis-prevent>
           <div class="term-input-row"><span class="prompt">dhruv@home:~$</span><input id="term-input" autocomplete="off" spellcheck="false" placeholder="type a command…"><span class="term-cursor"></span></div>
         </div>
       </div>
@@ -897,7 +1921,7 @@ footer{position:relative;z-index:2;padding:80px clamp(20px,5vw,60px) 50px;border
       <input id="cmdkInput" placeholder="Type a command or search…" autocomplete="off">
       <span class="kbd">ESC</span>
     </div>
-    <div class="cmdk-list" id="cmdkList"></div>
+    <div class="cmdk-list" id="cmdkList" data-lenis-prevent></div>
   </div>
 </div>
 
@@ -1045,7 +2069,7 @@ if(!isTouch){
    5. SKILLS + PROJECTS DATA  (edit me)
    ============================================================ */
 const SKILLS=[
-  {name:'Web Development',pct:95,tags:['HTML','CSS','JavaScript'],icon:'M3 4h18v4H3V4zm0 6h10v10H3V10zm12 0h6v10h-6V10z'},
+  {name:'Web Dev.',pct:95,tags:['HTML','CSS','JavaScript'],icon:'M3 4h18v4H3V4zm0 6h10v10H3V10zm12 0h6v10h-6V10z'},
   {name:'Python',pct:85,tags:['Python','Pygame','Automation'],icon:'M8 3h6a3 3 0 0 1 3 3v3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm-3 9h14v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-3z'},
   {name:'HTML & CSS',pct:88,tags:['Websites','Full Stack','Sensors'],icon:'M4 4h16v3H4V4zm0 5h10v3H4V9zm0 5h16v3H4v-3z'},
   {name:'Java',pct:90,tags:['Java','OOP','Backend'],icon:'M7 2h10v4H7V2zm-2 6h14v12H5V8z'},
@@ -1058,23 +2082,32 @@ const SKILLS=[
 ];
 const PROJECTS=[
   {id:'p1',cat:'robotics',tag:'AI AGENT',title:'J.A.R.V.I.S. AI',cls:'big',media:'ph jarvis',
-   desc:'Inspired by Iron Man’s J.A.R.V.I.S., I built a personal AI assistant that responds to voice and text commands, automates tasks, and answers everyday questions.',
-   tags:['Python','Java','HTML','CSS'],stats:[['6 months','Development'],['2','Input Methods'],['100%','Indipendently Built']],demo:'https://gamerpro-958.github.io/frontend-jarvis/',code:'https://github.com/GamerPro-958/frontend-jarvis'},
-  {id:'p2',cat:'game',tag:'GAME',title:'Tic-Tac-Toe AI',cls:'',media:'ph v2',
-   desc:'A Python game where you play tic-tac-toe against a computer that never loses. My first time using an algorithm (minimax) and it felt like magic when it worked.',
-   tags:['Python','Minimax','Logic'],stats:[['0','games it loses'],['Python','my fav language']],demo:'#',code:'#'},
-  {id:'p3',cat:'robotics',tag:'ROBOTICS',title:'Club Line-Follower Bot',cls:'',media:'ph v3',
-   desc:'A little robot our club built that follows a line on the floor using sensors. I wrote the Arduino code and helped wire it up for our regional competition.',
-   tags:['Arduino','C++','Sensors'],stats:[['3rd','at regionals'],['6','team members']],demo:'#',code:'#'},
-  {id:'p4',cat:'web',tag:'WEBSITE',title:'This Portfolio Site',cls:'wide',media:'ph v2',
-   desc:'The website you are looking at right now! I wanted a fun place to show off my projects and learn more about web design while I was at it.',
-   tags:['HTML','CSS','JavaScript'],stats:[['1','built by me'],['∞','tweaks so far']],demo:'#',code:'#'},
-  {id:'p5',cat:'ai',tag:'GAME',title:'Math Quiz Game',cls:'',media:'ph v3',
-   desc:'A quiz game I made to help my little sister practice math. It keeps score, gives hints, and gets harder as you go.',
-   tags:['Python','Pygame','Fun'],stats:[['200+','questions'],['1','happy sister']],demo:'#',code:'#'},
-  {id:'p6',cat:'infra',tag:'SCIENCE',title:'Science Fair Project',cls:'',media:'ph',
-   desc:'A project testing which materials block the most WiFi signal. Lots of measuring, lots of graphs, and a blue ribbon at the end.',
-   tags:['Research','Data','Graphs'],stats:[['1st','place'],['30','tests run']],demo:'#',code:'#'},
+   desc:'Inspired by Iron Man’s J.A.R.V.I.S., I built a personal AI assistant that responds to voice and text commands, automates everyday tasks, and answers questions.',
+   tags:['Python','Java','HTML','CSS'],stats:[['6 months','Development'],['2','Input Methods'],['100%','Independently Built']],demo:'https://gamerpro-958.github.io/frontend-jarvis/',demoLabel:'Live demo ↗',code:'https://github.com/GamerPro-958/frontend-jarvis',codeLabel:'Source code'},
+
+  {id:'p2',cat:'apps',tag:'iOS APP DEVELOPMENT',title:'StudentOS',cls:'',media:'ph v2',
+   desc:'Developed during my co-op with the Career Education Council, StudentOS is an all-in-one student productivity app featuring assignment management, grade tracking, academic planning, and Google Classroom integration.',
+   tags:['SwiftUI','Xcode','OAuth'],stats:[['153.5 hrs','Co-op Experience'],['1 Month','Co-op Duration'],['iOS','Platform']],demo:'#',demoLabel:'Try StudentOS ↗',code:'#',codeLabel:'Source code'},
+
+  {id:'p3',cat:'games',tag:'GAME DEVELOPMENT',title:'ICARUS',cls:'',media:'ph v3',
+   desc:'Collaborated with a team to develop ICARUS for the DPCDSB Game Development Competition, combining creative design, programming, and interactive gameplay to bring our vision to life.',
+   tags:['Game Design','Programming','Teamwork'],stats:[['20 hrs','Time Invested'],['2026','Competition Year'],['Team','Development']],demo:'#',demoLabel:'Download game ↓',code:'#',codeLabel:'Source code'},
+
+  {id:'p4',cat:'robotics',tag:'AUTONOMOUS ROBOTICS',title:'Skills Ontario 2027',cls:'wide',media:'ph v2',
+   desc:'Currently engineering an autonomous competition robot designed to locate, collect, and transfer pucks using a mecanum drivetrain, sensor-based navigation, and a custom mechanical intake and ejection system.',
+   tags:['TETRIX','C++','Mecanum','Sensors'],stats:[['4','Drive Wheels'],['2027','Competition Year'],['Active','Development Status']],demo:'#',demoLabel:'View gallery ↗',code:'#',codeLabel:'Source code'},
+
+  {id:'p5',cat:'robotics',tag:'COMPETITION ROBOTICS',title:'Skills Ontario 2026',cls:'',media:'ph v3',
+   desc:'Designed, modelled, and built a servo-controlled robotic arm for the Skills Ontario Robotics qualifiers, integrating mechanical assembly, 3D modelling, and C++ programming to control arm movements.',
+   tags:['C++','Servos','3D CAD'],stats:[['30 hrs','Time Invested'],['2026','Competition Year'],['Qualifiers','Competition Stage']],demo:'#',demoLabel:'View gallery ↗',code:'#',codeLabel:'Source code'},
+
+  {id:'p6',cat:'web',tag:'WEB DEVELOPMENT',title:'Personal Portfolio',cls:'',media:'ph',
+   desc:'Designed and developed an interactive portfolio to showcase my engineering journey through real-time 3D graphics, smooth scrolling, custom animations, and a functional command-line interface.',
+   tags:['HTML','CSS','JavaScript','Three.js'],stats:[['3D','Interactive Graphics'],['2','Colour Themes'],['7','Projects Showcased']],demo:'#',demoLabel:'Live website ↗',code:'#',codeLabel:'Source code'},
+
+  {id:'p7',cat:'robotics',tag:'AUTONOMOUS ROBOTICS',title:'Line-Following Robot',cls:'wide',media:'ph v2',
+   desc:'Designed and programmed an autonomous robot capable of detecting and following a black line using sensors, real-time motor adjustments, and feedback-based navigation.',
+   tags:['Arduino','C++','Sensors'],stats:[['2','Drive Motors'],['Real-Time','Sensor Feedback'],['Auto','Navigation Mode']],demo:'#',demoLabel:'View gallery ↗',code:'#',codeLabel:'Source code'},
 ];
 
 /* render skills */
@@ -1167,23 +2200,902 @@ const POSTS=[
 /* ============================================================
    5c. HORIZONTAL SCROLL SHOWCASE (GSAP pin on desktop, native on mobile)
    ============================================================ */
-function setupHorizontal(){
-  if(!window.gsap||!window.ScrollTrigger) return;
-  const track=$('#hsTrack'), section=$('#showcase'), vp=$('#hsViewport');
-  const isMobile=matchMedia('(max-width:760px)').matches;
-  if(isMobile){
-    // native horizontal swipe — no pin (better on touch)
-    vp.style.overflowX='auto'; vp.style.scrollSnapType='x mandatory'; vp.style.webkitOverflowScrolling='touch';
-    $$('.hs-panel').forEach(p=>p.style.scrollSnapAlign='center');
-    return;
-  }
-  const getScroll=()=>track.scrollWidth - vp.clientWidth + 60;
-  gsap.to(track,{
-    x:()=>-getScroll(),ease:'none',
-    scrollTrigger:{trigger:section,start:'top top',end:()=>'+='+getScroll(),
-      pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}
+/* ============================================================
+   5C. 3D COVERFLOW PROJECT SHOWCASE
+   ============================================================ */
+
+function setupHorizontal() {
+
+  const section = document.getElementById('showcase');
+  const stage = document.getElementById('cfStage');
+  const track = document.getElementById('cfTrack');
+  const dotsContainer = document.getElementById('cfDots');
+
+  const prevButton = document.getElementById('cfPrev');
+  const nextButton = document.getElementById('cfNext');
+
+  const currentCounter = document.getElementById('cfCurrent');
+  const totalCounter = document.getElementById('cfTotal');
+  const status = document.getElementById('cfStatus');
+
+  if (!section || !stage || !track) return;
+
+  // Prevent duplicate initialization
+  if (section.dataset.cfReady) return;
+  section.dataset.cfReady = 'true';
+
+  /* ==========================================================
+     PROJECT ORDER
+     ========================================================== */
+
+  const projectOrder = [
+    'p1', // J.A.R.V.I.S.
+    'p4', // Skills Ontario 2027
+    'p7', // Line-Following Robot
+    'p6', // Personal Portfolio
+    'p5', // Skills Ontario 2026
+    'p3', // ICARUS
+    'p2'  // StudentOS
+  ];
+
+  const projects = projectOrder
+    .map(id => PROJECTS.find(project => project.id === id))
+    .filter(Boolean);
+
+  // Include any additional projects automatically
+  PROJECTS.forEach(project => {
+    if (!projects.includes(project)) {
+      projects.push(project);
+    }
   });
+
+  const count = projects.length;
+
+  if (!count) return;
+
+  totalCounter.textContent = String(count).padStart(2, '0');
+
+  /* ==========================================================
+     CAROUSEL SETTINGS
+     ========================================================== */
+
+  const settings = {
+
+    // Animation smoothness
+    smoothness: 0.085,
+
+    // Card rotation in degrees
+    rotation: 27,
+
+    // Distance between cards
+    spacing: 0.84,
+
+    // Depth of side cards
+    depth: 125,
+
+    // Vertical scrolling distance per project
+    scrollDistance: 480,
+
+    // Drag sensitivity
+    dragSensitivity: 1
+
+  };
+
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
+
+  const desktop = window.matchMedia(
+    '(min-width: 761px) and (min-height: 560px)'
+  );
+
+  let position = 0;
+  let target = 0;
+  let activeIndex = -1;
+
+  let scrollTrigger = null;
+
+  let dragging = false;
+  let dragMoved = false;
+
+  let startX = 0;
+  let startY = 0;
+  let startPosition = 0;
+
+  let pointerId = null;
+  let dragCard = null;
+
+  let animationFrame = null;
+  let lastFrame = 0;
+
+  let cardWidth = 320;
+  let manualScroll = false;
+  let manualTimer = null;
+
+  const cards = [];
+  const dots = [];
+
+  const wrap = value => {
+    return ((value % count) + count) % count;
+  };
+
+  const clamp = (value, min, max) => {
+    return Math.max(min, Math.min(max, value));
+  };
+
+  /* ==========================================================
+     GENERATE PROJECT CARDS
+     ========================================================== */
+
+  track.replaceChildren();
+  dotsContainer.replaceChildren();
+
+  projects.forEach((project, index) => {
+
+    const card = document.createElement('button');
+
+    card.type = 'button';
+    card.className = 'cf-card';
+
+    card.setAttribute('data-cursor', '');
+    card.setAttribute('aria-label', project.title);
+
+    card.dataset.index = index;
+
+    card.innerHTML = `
+
+      <span class="cf-image ${project.media || 'ph'}"></span>
+
+      <span class="cf-open">
+
+        <svg width="19" height="19"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+          <path d="M7 17L17 7"/>
+          <path d="M7 7H17V17"/>
+
+        </svg>
+
+      </span>
+
+      <span class="cf-content">
+
+        <span class="cf-category"></span>
+
+        <span class="cf-title"></span>
+
+        <span class="cf-details" style="display:block">
+
+          <span class="cf-description"></span>
+
+          <span class="cf-tags"></span>
+
+        </span>
+
+      </span>
+
+    `;
+
+    card.querySelector('.cf-category').textContent =
+      String(index + 1).padStart(2, '0') +
+      ' — ' + project.tag;
+
+    card.querySelector('.cf-title').textContent =
+      project.title;
+
+    card.querySelector('.cf-description').textContent =
+      project.desc;
+
+    const tagsContainer = card.querySelector('.cf-tags');
+
+    project.tags.forEach(tag => {
+
+      const badge = document.createElement('span');
+
+      badge.textContent = tag;
+
+      tagsContainer.appendChild(badge);
+
+    });
+
+    track.appendChild(card);
+    cards.push(card);
+
+    // Click card
+    card.addEventListener('click', e => {
+
+      if (dragMoved && e.detail !== 0) {
+        e.preventDefault();
+        return;
+      }
+
+      if (activeIndex === index) {
+
+        // Open your existing project pop-up
+        openModal(project);
+
+      } else {
+
+        goTo(index);
+
+      }
+
+    });
+
+    /* Generate navigation dots */
+
+    const dot = document.createElement('button');
+
+    dot.type = 'button';
+    dot.className = 'cf-dot';
+
+    dot.setAttribute(
+      'aria-label',
+      'Show ' + project.title
+    );
+
+    dot.setAttribute('data-cursor', '');
+
+    dot.addEventListener('click', () => {
+      goTo(index);
+    });
+
+    dotsContainer.appendChild(dot);
+    dots.push(dot);
+
+  });
+
+  /* ==========================================================
+     MEASURE CARDS
+     ========================================================== */
+
+  function measureCards() {
+
+    cardWidth = cards[0].offsetWidth || 320;
+
+  }
+
+  /* ==========================================================
+     UPDATE ACTIVE PROJECT
+     ========================================================== */
+
+  function updateActive(index) {
+
+    if (index === activeIndex) return;
+
+    activeIndex = index;
+
+    cards.forEach((card, i) => {
+
+      const active = i === index;
+
+      card.classList.toggle('active', active);
+
+      card.tabIndex = active ? 0 : -1;
+
+      card.setAttribute(
+        'aria-label',
+        active
+          ? 'Open ' + projects[i].title
+          : 'Show ' + projects[i].title
+      );
+
+      dots[i].classList.toggle('active', active);
+
+      if (active) {
+
+        dots[i].setAttribute('aria-current', 'true');
+
+      } else {
+
+        dots[i].removeAttribute('aria-current');
+
+      }
+
+    });
+
+    currentCounter.textContent =
+      String(index + 1).padStart(2, '0');
+
+    status.textContent =
+      projects[index].title +
+      ', project ' + (index + 1) +
+      ' of ' + count;
+
+  }
+
+  /* ==========================================================
+     3D POSITION CALCULATIONS
+     ========================================================== */
+
+  function renderCards() {
+
+    const mobile = window.innerWidth <= 760;
+
+    const selected = wrap(Math.round(position));
+
+    updateActive(selected);
+
+    cards.forEach((card, index) => {
+
+      // Find shortest distance around circular carousel
+      let offset = index - position;
+
+      offset = offset -
+        Math.round(offset / count) * count;
+
+      const distance = Math.abs(offset);
+      const direction = Math.sign(offset);
+
+      /*
+         Centre card: full size
+         Adjacent cards: smaller and rotated
+         Outer cards: further behind
+      */
+
+      const scale = Math.max(
+        0.54,
+        1 - distance * 0.145
+      );
+
+      const rotation = -direction *
+        Math.min(distance, 1.7) *
+        (mobile ? 20 : settings.rotation);
+
+      const depth = -distance *
+        (mobile ? 95 : settings.depth);
+
+      const spacing = mobile
+        ? cardWidth * 0.83
+        : Math.min(
+            cardWidth * settings.spacing,
+            window.innerWidth * 0.175
+          );
+
+      const x = offset * spacing;
+
+      const y = Math.min(distance, 3) *
+        (mobile ? 3 : 5);
+
+      const brightness = Math.max(
+        0.36,
+        1 - distance * 0.18
+      );
+
+      const blur = Math.max(
+        0,
+        distance - 1.25
+      ) * 0.65;
+
+      let opacity = 1;
+
+      // Fade cards as they wrap around the edges
+      const edge = count / 2;
+
+      if (distance > edge - 0.5) {
+
+        opacity = clamp(
+          (edge - distance) / 0.5,
+          0,
+          1
+        );
+
+      }
+
+      if (mobile && distance > 1.35) {
+
+        opacity *= clamp(
+          (1.85 - distance) / 0.5,
+          0,
+          1
+        );
+
+      }
+
+      card.style.transform = `
+        translate3d(${x}px, ${y}px, ${depth}px)
+        rotateY(${rotation}deg)
+        scale(${scale})
+      `;
+
+      card.style.opacity = opacity;
+
+      card.style.filter = `
+        brightness(${brightness})
+        blur(${blur}px)
+      `;
+
+      card.style.zIndex =
+        String(50 - Math.round(distance * 10));
+
+      card.style.pointerEvents =
+        opacity < 0.15 ? 'none' : 'auto';
+
+    });
+
+  }
+
+  /* ==========================================================
+     SMOOTH ANIMATION ENGINE
+     ========================================================== */
+
+  function animate(time) {
+
+    const delta = lastFrame
+      ? Math.min(50, time - lastFrame)
+      : 16.67;
+
+    lastFrame = time;
+
+    const difference = target - position;
+
+    const easing = 1 - Math.pow(
+      1 - settings.smoothness,
+      delta / 16.67
+    );
+
+    if (reduceMotion.matches) {
+
+      position = target;
+
+    } else {
+
+      position += difference * easing;
+
+    }
+
+    if (Math.abs(target - position) < 0.001) {
+
+      position = target;
+
+    }
+
+    renderCards();
+
+    if (position !== target) {
+
+      animationFrame = requestAnimationFrame(animate);
+
+    } else {
+
+      animationFrame = null;
+      lastFrame = 0;
+
+    }
+
+  }
+
+  function requestRender() {
+
+    if (animationFrame === null) {
+
+      animationFrame = requestAnimationFrame(animate);
+
+    }
+
+  }
+
+  /* ==========================================================
+     NAVIGATE TO PROJECT
+     ========================================================== */
+
+  function goTo(index) {
+
+    const nextIndex = wrap(index);
+
+    // Desktop pinned scrolling
+    if (scrollTrigger && scrollTrigger.isActive) {
+
+      const progress = nextIndex / Math.max(1, count - 1);
+
+      const scrollPosition =
+        scrollTrigger.start +
+        (scrollTrigger.end - scrollTrigger.start) *
+        progress;
+
+      manualScroll = true;
+
+      clearTimeout(manualTimer);
+
+      target = nextIndex;
+
+      requestRender();
+
+      if (typeof lenis !== 'undefined' && lenis) {
+
+        lenis.scrollTo(scrollPosition, {
+          duration: 0.65,
+          force: true
+        });
+
+      } else {
+
+        window.scrollTo({
+          top: scrollPosition,
+          behavior: reduceMotion.matches
+            ? 'instant'
+            : 'smooth'
+        });
+
+      }
+
+      manualTimer = setTimeout(() => {
+
+        manualScroll = false;
+
+        if (scrollTrigger && scrollTrigger.isActive) {
+
+          target = Math.round(
+            scrollTrigger.progress * (count - 1)
+          );
+
+          requestRender();
+
+        }
+
+      }, 750);
+
+    } else {
+
+      // Circular navigation on mobile or outside pin
+      let difference = nextIndex - wrap(Math.round(target));
+
+      if (difference > count / 2) {
+        difference -= count;
+      }
+
+      if (difference < -count / 2) {
+        difference += count;
+      }
+
+      target = Math.round(target) + difference;
+
+      requestRender();
+
+    }
+
+  }
+
+  /* ==========================================================
+     PREVIOUS AND NEXT BUTTONS
+     ========================================================== */
+
+  prevButton.addEventListener('click', () => {
+
+    goTo(Math.round(target) - 1);
+
+  });
+
+  nextButton.addEventListener('click', () => {
+
+    goTo(Math.round(target) + 1);
+
+  });
+
+  /* ==========================================================
+     MOUSE DRAGGING + TOUCH SWIPING
+     ========================================================== */
+
+  stage.addEventListener('pointerdown', e => {
+
+    if (e.target.closest('.cf-arrow')) return;
+    if (e.button !== 0) return;
+    if (pointerId !== null) return;
+
+    pointerId = e.pointerId;
+
+    dragMoved = false;
+    dragging = false;
+
+    startX = e.clientX;
+    startY = e.clientY;
+
+    startPosition = position;
+
+    dragCard = e.target.closest('.cf-card');
+
+  });
+
+  stage.addEventListener('pointermove', e => {
+
+    if (e.pointerId !== pointerId) return;
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (!dragging) {
+
+      if (Math.abs(dx) < 7) return;
+
+      if (Math.abs(dy) > Math.abs(dx)) return;
+
+      dragging = true;
+      dragMoved = true;
+
+      stage.setPointerCapture(e.pointerId);
+
+    }
+
+    const movement =
+      dx / (cardWidth * 0.72) *
+      settings.dragSensitivity;
+
+    target = startPosition - movement;
+
+    if (scrollTrigger && scrollTrigger.isActive) {
+
+      target = clamp(target, 0, count - 1);
+
+    }
+
+    position = target;
+
+    renderCards();
+
+  });
+
+  function finishDrag(e) {
+
+    if (e.pointerId !== pointerId) return;
+
+    const wasDragging = dragging;
+
+    if (stage.hasPointerCapture(e.pointerId)) {
+
+      stage.releasePointerCapture(e.pointerId);
+
+    }
+
+    pointerId = null;
+    dragging = false;
+
+    if (wasDragging) {
+
+      const dx = e.clientX - startX;
+
+      let destination = Math.round(target);
+
+      // Allow shorter swipes
+      if (
+        Math.abs(dx) > 35 &&
+        destination === Math.round(startPosition)
+      ) {
+
+        destination =
+          Math.round(startPosition) +
+          (dx < 0 ? 1 : -1);
+
+      }
+
+      if (scrollTrigger && scrollTrigger.isActive) {
+
+        destination = clamp(
+          destination,
+          0,
+          count - 1
+        );
+
+      }
+
+      goTo(destination);
+
+    }
+
+    dragCard = null;
+
+    setTimeout(() => {
+      dragMoved = false;
+    }, 0);
+
+  }
+
+  window.addEventListener('pointerup', finishDrag);
+
+  window.addEventListener('pointercancel', e => {
+
+    if (e.pointerId !== pointerId) return;
+
+    pointerId = null;
+    dragging = false;
+    dragMoved = false;
+    dragCard = null;
+
+    goTo(Math.round(position));
+
+  });
+
+  /* ==========================================================
+     KEYBOARD NAVIGATION
+     ========================================================== */
+
+  stage.addEventListener('keydown', e => {
+
+    if (e.key === 'ArrowRight') {
+
+      e.preventDefault();
+
+      goTo(Math.round(target) + 1);
+
+    }
+
+    if (e.key === 'ArrowLeft') {
+
+      e.preventDefault();
+
+      goTo(Math.round(target) - 1);
+
+    }
+
+    if (e.key === 'Home') {
+
+      e.preventDefault();
+      goTo(0);
+
+    }
+
+    if (e.key === 'End') {
+
+      e.preventDefault();
+      goTo(count - 1);
+
+    }
+
+    if (e.key === 'Enter' && e.target === stage) {
+
+      e.preventDefault();
+      openModal(projects[activeIndex]);
+
+    }
+
+  });
+
+  /* ==========================================================
+     GSAP VERTICAL TO HORIZONTAL SCROLL
+     ========================================================== */
+
+  function setupScrollTrigger() {
+
+    if (scrollTrigger) {
+
+      scrollTrigger.kill();
+      scrollTrigger = null;
+
+    }
+
+    clearTimeout(manualTimer);
+    manualScroll = false;
+
+    if (
+      !window.gsap ||
+      !window.ScrollTrigger ||
+      !desktop.matches ||
+      reduceMotion.matches ||
+      count < 2
+    ) {
+
+      section.querySelector('.cf-hint span').textContent =
+        'Swipe or use the arrows to explore';
+
+      return;
+
+    }
+
+    section.querySelector('.cf-hint span').textContent =
+      'Scroll or drag to explore';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    scrollTrigger = ScrollTrigger.create({
+
+      trigger: section,
+
+      start: 'top top',
+
+      end: () =>
+        '+=' + ((count - 1) * settings.scrollDistance),
+
+      pin: true,
+
+      pinSpacing: true,
+
+      anticipatePin: 1,
+
+      invalidateOnRefresh: true,
+
+      onUpdate: self => {
+
+        if (dragging || manualScroll) return;
+
+        const scrollProgress =
+          self.progress * (count - 1);
+
+        target = Math.round(scrollProgress);
+
+        requestRender();
+
+      },
+
+      onEnter: () => {
+
+        if (manualScroll) return;
+
+        target = 0;
+        requestRender();
+
+      },
+
+      onEnterBack: () => {
+
+        if (manualScroll) return;
+
+        target = count - 1;
+        requestRender();
+
+      }
+
+    });
+
+  }
+
+  /* ==========================================================
+     RESIZE HANDLING
+     ========================================================== */
+
+  function resizeCarousel() {
+
+    measureCards();
+    renderCards();
+
+  }
+
+  window.addEventListener('resize', resizeCarousel);
+
+  desktop.addEventListener('change', () => {
+
+    setupScrollTrigger();
+    resizeCarousel();
+
+    if (window.ScrollTrigger) {
+      ScrollTrigger.refresh();
+    }
+
+  });
+
+  reduceMotion.addEventListener('change', () => {
+
+    setupScrollTrigger();
+    resizeCarousel();
+
+  });
+
+  /* ==========================================================
+     INITIALIZE
+     ========================================================== */
+
+  measureCards();
+
+  renderCards();
+
+  setupScrollTrigger();
+
+  if (window.ScrollTrigger) {
+
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
+  }
+
 }
+
+/* Start the carousel */
+
+setupHorizontal();
 $$('#filters .filter-btn').forEach(b=>b.addEventListener('click',()=>{
   $$('#filters .filter-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active');
   const f=b.dataset.filter;
@@ -1200,7 +3112,17 @@ function openModal(p){
   $('#mHero').className=p.media; $('#mHero').style.cssText='position:absolute;inset:0';
   $('#mTags').innerHTML=p.tags.map(t=>`<span style="font-size:11px;font-family:JetBrains Mono;padding:5px 12px;border-radius:30px;background:rgba(255,255,255,.05);border:1px solid var(--panel-line);color:var(--text-dim)">${t}</span>`).join('');
   $('#mStats').innerHTML=p.stats.map(s=>`<div class="card"><div class="num">${s[0]}</div><small>${s[1]}</small></div>`).join('');
-  $('#mDemo').href=p.demo; $('#mCode').href=p.code;
+  // Primary button
+  $('#mDemo').href = p.demo;
+  $('#mDemo').textContent = p.demoLabel || 'Live demo ↗';
+  $('#mDemo').target = '_blank';
+  $('#mDemo').rel = 'noopener noreferrer';
+  // Secondary button
+  $('#mCode').href = p.code;
+  $('#mCode').textContent = p.codeLabel || 'Source code';
+  $('#mCode').target = '_blank';
+  $('#mCode').rel = 'noopener noreferrer';
+
   $('#mDemo').target = '_blank';
   $('#mDemo').rel = 'noopener noreferrer';
   $('#mCode').target = '_blank';
@@ -1377,9 +3299,13 @@ function renderCmds(){
       <div class="txt"><b>${c.label}</b><small>${c.hint}</small></div>
       <span class="k">↵</span>
     </div>`).join('') || '<div style="padding:20px;color:var(--text-faint);text-align:center">No results</div>';
-  $$('.cmdk-item',cmdkList).forEach(it=>it.addEventListener('click',()=>filtered[+it.dataset.i].act()));
+  $$('.cmdk-item',cmdkList).forEach(it=>it.addEventListener('click',()=>{
+  const cmd = filtered[+it.dataset.i];
+  sel = CMDS.indexOf(cmd);
+  cmd.act();
+  }));
 }
-function openCmdk(){cmdk.classList.add('open');cmdkInput.value='';filtered=CMDS;sel=0;renderCmds();setTimeout(()=>cmdkInput.focus(),50);lenis&&lenis.stop();}
+function openCmdk(){cmdk.classList.add('open');cmdkInput.value='';filtered=CMDS;renderCmds();setTimeout(()=>cmdkInput.focus(),50);lenis&&lenis.stop();}
 function closeCmdk(){cmdk.classList.remove('open');lenis&&lenis.start();}
 $('#cmdkBtn').addEventListener('click',openCmdk);
 cmdk.addEventListener('click',e=>{if(e.target===cmdk)closeCmdk();});
@@ -1551,14 +3477,89 @@ if(!isTouch){
 }
 </script>
 
+<!-- BACKGROUND MUSIC -->
 <audio id="bgMusic" loop>
-    <source src="mixkit-driving-ambition-32.mp3" type="audio/mpeg">
+  <source src="mixkit-driving-ambition-32.mp3" type="audio/mpeg">
 </audio>
 
+<!-- FLOATING MUSIC BUTTON -->
+<button class="music-btn" id="musicBtn"
+        aria-label="Mute music" data-cursor>
+
+  <!-- Sound On -->
+  <svg id="soundOn" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor"
+       stroke-width="1.8" stroke-linecap="round"
+       stroke-linejoin="round">
+
+    <path d="M11 5L6 9H2V15H6L11 19V5Z"/>
+    <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+    <path d="M19 5a10 10 0 0 1 0 14"/>
+  </svg>
+
+  <!-- Sound Off -->
+  <svg id="soundOff" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor"
+       stroke-width="1.8" stroke-linecap="round"
+       stroke-linejoin="round" style="display:none">
+
+    <path d="M11 5L6 9H2V15H6L11 19V5Z"/>
+    <path d="M16 9L22 15"/>
+    <path d="M22 9L16 15"/>
+  </svg>
+
+</button>
+
 <script>
-document.addEventListener("click", function () {
-    document.getElementById("bgMusic").play();
-}, { once: true });
+const bgMusic = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+const soundOn = document.getElementById("soundOn");
+const soundOff = document.getElementById("soundOff");
+
+// Default music volume
+bgMusic.volume = 0.3;
+
+// Start music on first interaction
+function startMusic() {
+  bgMusic.play().then(() => {
+    musicBtn.classList.add("visible");
+    document.removeEventListener("click", startMusic);
+  }).catch(() => {});
+}
+
+document.addEventListener("click", startMusic);
+
+// Mute and unmute
+musicBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+
+  bgMusic.muted = !bgMusic.muted;
+
+  musicBtn.classList.toggle("muted", bgMusic.muted);
+
+  soundOn.style.display = bgMusic.muted ? "none" : "block";
+  soundOff.style.display = bgMusic.muted ? "block" : "none";
+
+  musicBtn.setAttribute(
+    "aria-label",
+    bgMusic.muted ? "Unmute music" : "Mute music"
+  );
+});
+// Hide music button while scrolling
+
+let musicScrollTimer;
+
+window.addEventListener("scroll", () => {
+
+  musicBtn.classList.add("scrolling");
+
+  clearTimeout(musicScrollTimer);
+
+  musicScrollTimer = setTimeout(() => {
+    musicBtn.classList.remove("scrolling");
+  }, 500);
+
+}, { passive: true });
 </script>
 
 </body>
