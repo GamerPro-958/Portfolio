@@ -594,6 +594,15 @@ footer{position:relative;z-index:2;padding:80px clamp(20px,5vw,60px) 50px;border
 .ph.studentos {
   background: url('images/studentos.png') center/cover no-repeat;
 }
+.ph.line-following {
+  background: url('images/line-following.jpeg') center/cover no-repeat;
+}
+.ph.icarus {
+  background: url('images/icarus.png') center/cover no-repeat;
+}
+.ph.personal-portfolio {
+  background: url('images/personal-portfolio.png') center/cover no-repeat;
+}
 .ph.game {
   background: url('images/game.jpg') center/cover no-repeat;
 }
@@ -2297,6 +2306,2279 @@ html::-webkit-scrollbar-corner {
 
 }
 
+/* ============================================================
+   ACTIVITIES — 3D SPIRAL CARDS
+   ============================================================ */
+
+#servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+
+  position: relative;
+
+  margin-top: 56px;
+
+  counter-reset: activityNumber;
+}
+
+/* Individual animation wrapper */
+
+#servicesGrid .activity-orbit {
+  position: relative;
+
+  min-width: 0;
+
+  display: flex;
+
+  transform-origin: center center;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ============================================================
+   GLASS CARDS
+   ============================================================ */
+
+#servicesGrid .service {
+  position: relative;
+
+  width: 100%;
+
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 32px;
+
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  background: var(--panel);
+
+  border: 1px solid var(--panel-line);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  counter-increment: activityNumber;
+
+  transition:
+    transform 0.45s var(--ease),
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+/* ============================================================
+   FADED NUMBERING
+   ============================================================ */
+
+#servicesGrid .service::after {
+  content: counter(activityNumber, decimal-leading-zero);
+
+  position: absolute;
+
+  top: 22px;
+  right: 28px;
+
+  font-family: "Clash Display", sans-serif;
+  font-size: 62px;
+  font-weight: 600;
+  line-height: 1;
+
+  letter-spacing: -0.05em;
+
+  color: var(--text);
+  opacity: 0.055;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.5s ease,
+    color 0.5s ease,
+    transform 0.5s var(--ease);
+}
+
+/* Content above cursor glow */
+
+#servicesGrid .service > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================
+   ICONS
+   ============================================================ */
+
+#servicesGrid .service .ico {
+  width: 52px;
+  height: 52px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 24px;
+
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(45, 226, 198, 0.14),
+    rgba(124, 108, 255, 0.10)
+  );
+
+  border: 1px solid rgba(45, 226, 198, 0.08);
+
+  color: var(--teal);
+
+  transition:
+    transform 0.55s var(--ease),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+#servicesGrid .service .ico svg {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+
+#servicesGrid .service h3 {
+  font-family: "Clash Display", sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.015em;
+
+  margin-bottom: 12px;
+
+  color: var(--text);
+}
+
+#servicesGrid .service p {
+  font-family: "Satoshi", sans-serif;
+
+  font-size: 15px;
+  line-height: 1.65;
+
+  color: var(--text-dim);
+
+  margin-bottom: 24px;
+}
+
+/* ============================================================
+   ACTIVITY POINTS
+   ============================================================ */
+
+#servicesGrid .service ul {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 11px;
+
+  margin-top: auto;
+
+  padding-top: 20px;
+
+  border-top: 1px solid var(--panel-line);
+}
+
+/* Animated gradient separator */
+
+#servicesGrid .service ul::before {
+  content: "";
+
+  position: absolute;
+
+  top: -1px;
+  left: 0;
+
+  height: 1px;
+  width: 100%;
+
+  background: linear-gradient(
+    90deg,
+    var(--teal),
+    var(--violet),
+    transparent
+  );
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.75s var(--ease);
+
+  opacity: 0.8;
+}
+
+#servicesGrid .service li {
+  font-family: "Satoshi", sans-serif;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 11px;
+
+  color: var(--text-dim);
+
+  transition:
+    color 0.35s ease,
+    transform 0.35s var(--ease);
+}
+
+#servicesGrid .service li::before {
+  content: "";
+
+  width: 5px;
+  height: 5px;
+
+  margin-top: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--teal);
+
+  box-shadow: 0 0 6px rgba(45, 226, 198, 0.35);
+}
+
+/* ============================================================
+   HOVER EFFECTS
+   ============================================================ */
+
+@media (hover: hover) {
+
+  #servicesGrid .service:hover {
+    border-color: rgba(45, 226, 198, 0.25);
+
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.2),
+      0 0 30px rgba(45, 226, 198, 0.035);
+  }
+
+  #servicesGrid .service:hover::after {
+    opacity: 0.15;
+    color: var(--teal);
+
+    transform: translateY(-4px);
+  }
+
+  #servicesGrid .service:hover .ico {
+    transform: translateY(-4px) rotate(-8deg);
+
+    border-color: rgba(45, 226, 198, 0.25);
+
+    box-shadow:
+      0 0 20px rgba(45, 226, 198, 0.08);
+  }
+
+  #servicesGrid .service:hover ul::before {
+    transform: scaleX(1);
+  }
+
+  #servicesGrid .service li:hover {
+    color: var(--text);
+    transform: translateX(4px);
+  }
+
+  /* Softer existing cursor glow */
+
+  #servicesGrid .service:hover::before {
+    opacity: 0.55;
+  }
+
+}
+
+/* ============================================================
+   LIGHT MODE
+   ============================================================ */
+
+[data-theme="light"] #servicesGrid .service::after {
+  opacity: 0.07;
+}
+
+[data-theme="light"] #servicesGrid .service:hover::after {
+  opacity: 0.17;
+}
+
+[data-theme="light"] #servicesGrid .service:hover {
+  box-shadow:
+    0 18px 40px rgba(20, 40, 80, 0.1);
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 1050px) {
+
+  #servicesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  #servicesGrid .service {
+    padding: 27px;
+  }
+
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 650px) {
+
+  #servicesGrid {
+    grid-template-columns: 1fr;
+
+    gap: 16px;
+    margin-top: 38px;
+  }
+
+  #servicesGrid .service {
+    padding: 25px;
+    border-radius: 20px;
+  }
+
+  #servicesGrid .service::after {
+    font-size: 48px;
+    top: 21px;
+    right: 24px;
+  }
+
+  #servicesGrid .service .ico {
+    width: 46px;
+    height: 46px;
+
+    margin-bottom: 18px;
+  }
+
+  #servicesGrid .service h3 {
+    font-size: 21px;
+  }
+
+  #servicesGrid .service p {
+    font-size: 14px;
+  }
+
+  #servicesGrid .service li {
+    font-size: 13px;
+  }
+
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #servicesGrid .service,
+  #servicesGrid .service::after,
+  #servicesGrid .service .ico,
+  #servicesGrid .service li,
+  #servicesGrid .service ul::before {
+    transition: none;
+  }
+
+}
+
+/* ============================================================
+   VOICES — INFINITE TESTIMONIAL MARQUEE
+   ============================================================ */
+
+#testimonials {
+  overflow: hidden;
+}
+
+/* Marquee viewport */
+
+#testimonials .voices-viewport {
+  position: relative;
+
+  width: 100%;
+  margin-top: 40px;
+
+  padding: 24px 0 34px;
+
+  overflow: hidden;
+
+  cursor: grab;
+
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+
+  /* Faded edges */
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+#testimonials .voices-viewport.dragging {
+  cursor: grabbing;
+}
+
+/* ============================================================
+   MOVING TRACK
+   ============================================================ */
+
+#testimonials #tstGrid.voices-track {
+  display: flex;
+
+  flex-wrap: nowrap;
+  align-items: stretch;
+
+  gap: 22px;
+
+  width: 100%;
+  margin-top: 0;
+
+  will-change: transform;
+
+  transition: none;
+}
+
+/* ============================================================
+   TESTIMONIAL CARDS
+   ============================================================ */
+
+#testimonials .voices-track .tst {
+  position: relative;
+
+  flex: 0 0 calc((100% - 44px) / 3);
+
+  min-width: 0;
+
+  border-radius: 24px;
+
+  transition:
+    scale 0.45s var(--ease),
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+
+  transform-origin: center center;
+}
+
+/* Hover effect */
+
+@media (hover: hover) {
+
+  #testimonials .voices-track .tst:hover {
+
+    scale: 1.025;
+
+    border-color: rgba(45, 226, 198, 0.28);
+
+    box-shadow:
+      0 18px 45px rgba(0, 0, 0, 0.22),
+      0 0 25px rgba(45, 226, 198, 0.06);
+
+    z-index: 5;
+  }
+
+}
+
+/* ============================================================
+   STAR ANIMATION
+   ============================================================ */
+
+#testimonials .tst .stars {
+  transition:
+    letter-spacing 0.5s var(--ease),
+    color 0.4s ease;
+}
+
+#testimonials .tst:hover .stars {
+  letter-spacing: 3px;
+}
+
+/* ============================================================
+   PROFILE INITIALS
+   ============================================================ */
+
+#testimonials .tst .av {
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s ease;
+}
+
+#testimonials .tst:hover .av {
+  transform: scale(1.08);
+
+  box-shadow:
+    0 0 18px rgba(45, 226, 198, 0.18);
+}
+
+/* Decorative quotation mark */
+
+#testimonials .tst .quote::before {
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s var(--ease);
+}
+
+#testimonials .tst:hover .quote::before {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   MARQUEE CONTROLS
+   ============================================================ */
+
+.voices-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  margin-top: 4px;
+}
+
+/* Decorative gradient lines */
+
+.voices-controls::before,
+.voices-controls::after {
+  content: "";
+
+  width: 85px;
+  height: 1px;
+
+  opacity: 0.4;
+}
+
+.voices-controls::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--teal)
+  );
+}
+
+.voices-controls::after {
+  background: linear-gradient(
+    90deg,
+    var(--violet),
+    transparent
+  );
+}
+
+/* Pause / play button */
+
+.voices-toggle {
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--panel);
+
+  border: 1px solid var(--panel-line-strong);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  color: var(--text-dim);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.4s var(--ease),
+    background 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.voices-toggle:hover {
+  color: var(--teal);
+
+  background: rgba(45, 226, 198, 0.08);
+
+  border-color: rgba(45, 226, 198, 0.35);
+
+  transform: scale(1.1);
+
+  box-shadow:
+    0 0 18px rgba(45, 226, 198, 0.12);
+}
+
+.voices-toggle:active {
+  transform: scale(0.92);
+}
+
+.voices-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ============================================================
+   LIGHT MODE
+   ============================================================ */
+
+[data-theme="light"] .voices-track .tst:hover {
+  box-shadow:
+    0 15px 35px rgba(20, 40, 80, 0.1);
+}
+
+[data-theme="light"] .voices-toggle {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 1050px) {
+
+  #testimonials .voices-track .tst {
+    flex: 0 0 calc((100% - 22px) / 2);
+  }
+
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 650px) {
+
+  #testimonials .voices-track .tst {
+    flex: 0 0 85%;
+  }
+
+  #testimonials #tstGrid.voices-track {
+    gap: 16px;
+  }
+
+  #testimonials .voices-viewport {
+    margin-top: 24px;
+
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 4%,
+      black 96%,
+      transparent
+    );
+
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 4%,
+      black 96%,
+      transparent
+    );
+  }
+
+  .voices-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #testimonials .voices-track .tst,
+  #testimonials .tst .stars,
+  #testimonials .tst .av,
+  #testimonials .tst .quote::before {
+    transition: none;
+  }
+
+}
+
+/* ============================================================
+   VOICES — EXPANDED TESTIMONIAL
+   ============================================================ */
+
+#testimonials .voices-track .tst {
+  cursor: pointer;
+}
+
+#testimonials .voices-viewport.dragging .tst {
+  cursor: grabbing;
+}
+
+/* Expanded card */
+
+#voiceDialog {
+  position: fixed;
+  inset: 0;
+
+  width: min(620px, 90vw);
+  max-height: 85dvh;
+
+  margin: auto;
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 30px;
+
+  background: rgba(10, 13, 24, 0.97);
+
+  color: var(--text);
+
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  backdrop-filter: blur(35px);
+  -webkit-backdrop-filter: blur(35px);
+
+  box-shadow:
+    0 40px 120px rgba(0, 0, 0, 0.5),
+    0 0 50px rgba(45, 226, 198, 0.06);
+
+  outline: none;
+}
+
+/* Background blur */
+
+#voiceDialog::backdrop {
+  background: rgba(3, 5, 12, 0.75);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  animation: voiceBackdropIn 0.4s ease;
+}
+
+/* Opening animation */
+
+#voiceDialog[open] {
+  animation: voiceExpand 0.55s var(--ease);
+}
+
+@keyframes voiceExpand {
+
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.82);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+}
+
+@keyframes voiceBackdropIn {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+/* Closing animation */
+
+#voiceDialog.closing {
+  animation: voiceCollapse 0.3s ease forwards;
+}
+
+#voiceDialog.closing::backdrop {
+  animation: voiceBackdropOut 0.3s ease forwards;
+}
+
+@keyframes voiceCollapse {
+
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9);
+  }
+
+}
+
+@keyframes voiceBackdropOut {
+
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+
+}
+
+/* ============================================================
+   INNER CONTENT
+   ============================================================ */
+
+.voice-expanded {
+  position: relative;
+
+  padding: 48px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+
+  isolation: isolate;
+}
+
+/* Ambient lighting */
+
+.voice-expanded::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(45, 226, 198, 0.10),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(124, 108, 255, 0.10),
+      transparent 50%
+    );
+
+  pointer-events: none;
+}
+
+/* ============================================================
+   CLOSE BUTTON
+   ============================================================ */
+
+.voice-close {
+  position: absolute;
+
+  top: 22px;
+  right: 22px;
+
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  color: var(--text-dim);
+
+  background: rgba(255, 255, 255, 0.04);
+
+  border: 1px solid var(--panel-line-strong);
+
+  transition:
+    transform 0.4s var(--ease),
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+
+  cursor: pointer;
+}
+
+.voice-close:hover {
+  transform: rotate(90deg);
+
+  color: var(--teal);
+
+  background: rgba(45, 226, 198, 0.1);
+
+  border-color: rgba(45, 226, 198, 0.35);
+}
+
+/* ============================================================
+   STAR RATING
+   ============================================================ */
+
+#voiceDialog .stars {
+  color: var(--teal);
+
+  font-size: 17px;
+  letter-spacing: 5px;
+
+  margin-right: 35px;
+}
+
+/* ============================================================
+   TESTIMONIAL TEXT
+   ============================================================ */
+
+#voiceDialog .quote {
+  position: relative;
+
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 400;
+
+  line-height: 1.65;
+  letter-spacing: -0.015em;
+
+  color: var(--text);
+
+  overflow-wrap: anywhere;
+}
+
+#voiceDialog .quote::before {
+  content: "\201C";
+
+  display: block;
+
+  height: 48px;
+
+  font-family: "Clash Display", sans-serif;
+  font-size: 85px;
+  font-weight: 600;
+
+  line-height: 1;
+
+  color: var(--teal);
+
+  opacity: 0.5;
+}
+
+/* ============================================================
+   GRADIENT DIVIDER
+   ============================================================ */
+
+.voice-divider {
+  width: 100%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    var(--teal),
+    var(--violet),
+    transparent
+  );
+
+  opacity: 0.35;
+
+  transform-origin: left;
+
+  animation: voiceLineIn 0.8s var(--ease) both;
+}
+
+@keyframes voiceLineIn {
+
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+
+}
+
+/* ============================================================
+   AUTHOR INFORMATION
+   ============================================================ */
+
+#voiceDialog .who {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#voiceDialog .av {
+  width: 60px;
+  height: 60px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #2de2c6,
+    #7c6cff
+  );
+
+  font-family: "Clash Display", sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+
+  color: #071321;
+
+  overflow: hidden;
+}
+
+#voiceDialog .av img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+#voiceDialog .who b {
+  display: block;
+
+  font-family: "Clash Display", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+
+  color: var(--text);
+
+  margin-bottom: 5px;
+}
+
+#voiceDialog .who small {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+
+  color: var(--text-dim);
+}
+
+/* ============================================================
+   LIGHT MODE
+   ============================================================ */
+
+[data-theme="light"] #voiceDialog {
+  background: rgba(248, 250, 255, 0.97);
+
+  border-color: rgba(10, 18, 35, 0.12);
+
+  box-shadow: 0 30px 80px rgba(20, 40, 80, 0.2);
+}
+
+[data-theme="light"] #voiceDialog::backdrop {
+  background: rgba(25, 35, 55, 0.35);
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+  #voiceDialog {
+    width: 92vw;
+    border-radius: 24px;
+  }
+
+  .voice-expanded {
+    padding: 32px 25px;
+    gap: 20px;
+  }
+
+  .voice-close {
+    top: 16px;
+    right: 16px;
+
+    width: 36px;
+    height: 36px;
+  }
+
+  #voiceDialog .quote {
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  #voiceDialog .quote::before {
+    font-size: 65px;
+    height: 38px;
+  }
+
+  #voiceDialog .av {
+    width: 50px;
+    height: 50px;
+    font-size: 17px;
+  }
+
+  #voiceDialog .who b {
+    font-size: 18px;
+  }
+
+  #voiceDialog .who small {
+    font-size: 11px;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #voiceDialog,
+  #voiceDialog[open],
+  #voiceDialog::backdrop,
+  #voiceDialog.closing,
+  #voiceDialog.closing::backdrop,
+  .voice-divider {
+    animation: none;
+  }
+
+}
+
+/* ============================================================
+   RECOGNITION — HORIZONTAL TIMELINE
+   ============================================================ */
+
+#recognition {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 100svh;
+
+  padding: 100px 0 35px;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  isolation: isolate;
+}
+
+/* ============================================================
+   HEADING
+   ============================================================ */
+
+#recognition .recognition-heading {
+  width: min(90%, 1240px);
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  position: relative;
+
+  z-index: 5;
+}
+
+#recognition .section-title {
+  font-size: clamp(38px, 4.5vw, 68px);
+  margin-bottom: 14px;
+}
+
+/* ============================================================
+   COUNTER
+   ============================================================ */
+
+.rec-counter {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+
+  color: var(--text-faint);
+
+  padding-bottom: 8px;
+}
+
+#recCurrent {
+  font-size: 25px;
+  font-weight: 500;
+  color: var(--teal);
+}
+
+.rec-counter-line {
+  width: 55px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    var(--teal),
+    var(--violet)
+  );
+
+  opacity: 0.7;
+}
+
+/* ============================================================
+   TIMELINE VIEWPORT
+   ============================================================ */
+
+.rec-viewport {
+  position: relative;
+
+  width: 90%;
+  max-width: 1240px;
+
+  height: 570px;
+
+  margin: 5px auto;
+
+  overflow: hidden;
+
+  cursor: grab;
+
+  touch-action: pan-y;
+
+  user-select: none;
+  -webkit-user-select: none;
+
+  /* Smooth fading edges */
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+.rec-viewport.dragging {
+  cursor: grabbing;
+}
+
+.rec-viewport:focus-visible {
+  outline: 1px solid var(--teal);
+  outline-offset: -8px;
+}
+
+/* ============================================================
+   BACKGROUND YEAR
+   ============================================================ */
+
+.rec-year {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  font-family: "Clash Display", sans-serif;
+
+  font-size: clamp(160px, 24vw, 390px);
+  font-weight: 600;
+
+  line-height: 1;
+  letter-spacing: -0.07em;
+
+  white-space: nowrap;
+
+  color: var(--text);
+
+  opacity: 0.035;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.rec-year.changing {
+  animation: recYearChange 0.7s var(--ease);
+}
+
+@keyframes recYearChange {
+
+  from {
+    opacity: 0;
+    transform: translate(-50%, -42%) scale(0.95);
+  }
+
+  to {
+    opacity: 0.035;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+}
+
+/* ============================================================
+   AMBIENT LIGHTING
+   ============================================================ */
+
+.rec-ambient {
+  position: absolute;
+
+  inset: 8% 15%;
+
+  background:
+    radial-gradient(
+      ellipse at 30% 50%,
+      rgba(45, 226, 198, 0.055),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 70% 50%,
+      rgba(124, 108, 255, 0.075),
+      transparent 65%
+    );
+
+  filter: blur(55px);
+
+  pointer-events: none;
+}
+
+/* ============================================================
+   TIMELINE TRACK
+   ============================================================ */
+
+.rec-track {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  height: 100%;
+
+  will-change: transform;
+}
+
+/* Unfilled timeline */
+
+.rec-baseline {
+  position: absolute;
+
+  top: 50%;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  transform: translateY(-50%);
+
+  background: var(--panel-line-strong);
+
+  border-radius: 100px;
+}
+
+/* Glowing progress line */
+
+.rec-progress {
+  position: absolute;
+
+  top: 50%;
+  left: 0;
+
+  height: 2px;
+  width: 100%;
+
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: left;
+
+  background: linear-gradient(
+    90deg,
+    #2de2c6,
+    #3b82f6,
+    #7c6cff
+  );
+
+  border-radius: 100px;
+
+  box-shadow:
+    0 0 10px rgba(45, 226, 198, 0.28),
+    0 0 20px rgba(124, 108, 255, 0.13);
+
+  will-change: transform;
+}
+
+/* ============================================================
+   INDIVIDUAL MILESTONE
+   ============================================================ */
+
+.rec-item {
+  --accent: #2de2c6;
+
+  position: absolute;
+
+  top: 50%;
+
+  width: 0;
+  height: 0;
+}
+
+/* Timeline node */
+
+.rec-node {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 15px;
+  height: 15px;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: var(--bg);
+
+  border: 2px solid var(--text-faint);
+
+  z-index: 4;
+
+  transition:
+    border-color 0.4s ease,
+    background 0.4s ease,
+    box-shadow 0.45s ease;
+}
+
+.rec-item.reached .rec-node {
+  border-color: var(--accent);
+
+  background: var(--accent);
+
+  box-shadow:
+    0 0 10px color-mix(
+      in srgb,
+      var(--accent) 50%,
+      transparent
+    );
+}
+
+/* Active milestone pulse */
+
+.rec-item.active .rec-node::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -7px;
+
+  border-radius: 50%;
+
+  border: 1px solid var(--accent);
+
+  animation: recPulse 2.3s ease-out infinite;
+}
+
+@keyframes recPulse {
+
+  0% {
+    transform: scale(0.7);
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+
+}
+
+/* ============================================================
+   CONNECTING LINES
+   ============================================================ */
+
+.rec-stem {
+  position: absolute;
+
+  left: -0.5px;
+
+  width: 1px;
+  height: 43px;
+
+  background: var(--accent);
+
+  opacity: 0.5;
+
+  transform: scaleY(0);
+
+  transition: transform 0.55s var(--ease);
+}
+
+.rec-item.above .rec-stem {
+  bottom: 0;
+  transform-origin: bottom;
+}
+
+.rec-item.below .rec-stem {
+  top: 0;
+  transform-origin: top;
+}
+
+.rec-item.shown .rec-stem {
+  transform: scaleY(1);
+}
+
+/* ============================================================
+   ACHIEVEMENT CARDS
+   ============================================================ */
+
+.rec-card {
+  position: absolute;
+
+  left: 0;
+
+  width: 320px;
+
+  padding: 21px 23px;
+
+  border-radius: 22px;
+
+  background: var(--panel);
+
+  border: 1px solid var(--panel-line-strong);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  overflow: hidden;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    transform 0.75s cubic-bezier(.2,1.35,.35,1),
+    opacity 0.5s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+
+  z-index: 3;
+}
+
+/* Subtle colour lighting */
+
+.rec-card::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at 0% 0%,
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    transparent 67%
+  );
+
+  pointer-events: none;
+}
+
+/* Cards above timeline */
+
+.rec-item.above .rec-card {
+  bottom: 43px;
+
+  transform:
+    translate(-50%, 30px)
+    scale(0.78)
+    rotateX(-12deg);
+
+  transform-origin: center bottom;
+}
+
+/* Cards below timeline */
+
+.rec-item.below .rec-card {
+  top: 43px;
+
+  transform:
+    translate(-50%, -30px)
+    scale(0.78)
+    rotateX(12deg);
+
+  transform-origin: center top;
+}
+
+/* Visible card */
+
+.rec-item.shown .rec-card {
+  transform:
+    translate(-50%, 0)
+    scale(1)
+    rotateX(0deg);
+
+  opacity: 0.68;
+
+  pointer-events: auto;
+}
+
+/* Current achievement */
+
+.rec-item.active .rec-card {
+  opacity: 1;
+
+  border-color: color-mix(
+    in srgb,
+    var(--accent) 40%,
+    transparent
+  );
+
+  box-shadow:
+    0 16px 45px rgba(0, 0, 0, 0.18),
+    0 0 28px color-mix(
+      in srgb,
+      var(--accent) 8%,
+      transparent
+    );
+}
+
+/* Hover */
+
+@media (hover: hover) {
+
+  .rec-item.shown .rec-card:hover {
+    opacity: 1;
+
+    transform:
+      translate(-50%, 0)
+      scale(1.045);
+
+    border-color: var(--accent);
+
+    box-shadow:
+      0 20px 55px rgba(0, 0, 0, 0.22),
+      0 0 28px color-mix(
+        in srgb,
+        var(--accent) 10%,
+        transparent
+      );
+  }
+
+}
+
+/* ============================================================
+   CARD CONTENT
+   ============================================================ */
+
+.rec-card-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  position: relative;
+
+  margin-bottom: 13px;
+}
+
+/* Icon */
+
+.rec-icon {
+  width: 37px;
+  height: 37px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+
+  background: color-mix(
+    in srgb,
+    var(--accent) 10%,
+    transparent
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--accent) 15%,
+    transparent
+  );
+
+  color: var(--accent);
+}
+
+.rec-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Category */
+
+.rec-category {
+  font-family: "JetBrains Mono", monospace;
+
+  font-size: 9px;
+  font-weight: 500;
+
+  letter-spacing: 0.13em;
+
+  text-transform: uppercase;
+
+  color: var(--accent);
+}
+
+/* Achievement title */
+
+.rec-title {
+  position: relative;
+
+  font-family: "Clash Display", sans-serif;
+
+  font-size: 20px;
+  font-weight: 500;
+
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+
+  color: var(--text);
+
+  margin-bottom: 7px;
+}
+
+/* Issuing organization */
+
+.rec-org {
+  position: relative;
+
+  font-family: "Satoshi", sans-serif;
+
+  font-size: 13px;
+  line-height: 1.45;
+
+  color: var(--text-dim);
+}
+
+/* Description */
+
+.rec-desc {
+  position: relative;
+
+  margin-top: 9px;
+
+  font-family: "Satoshi", sans-serif;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  color: var(--text-dim);
+}
+
+/* ============================================================
+   DATE LABELS
+   ============================================================ */
+
+.rec-date {
+  position: absolute;
+
+  left: 0;
+
+  transform: translateX(-50%);
+
+  font-family: "JetBrains Mono", monospace;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  color: var(--text-dim);
+
+  white-space: nowrap;
+
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+
+  transition: color 0.4s ease;
+}
+
+.rec-item.above .rec-date {
+  top: 22px;
+}
+
+.rec-item.below .rec-date {
+  bottom: 22px;
+}
+
+.rec-item.active .rec-date {
+  color: var(--accent);
+}
+
+/* ============================================================
+   CERTIFICATE BUTTON
+   ============================================================ */
+
+.rec-credential {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-top: 13px;
+
+  padding: 0;
+
+  color: var(--accent);
+
+  font-family: "JetBrains Mono", monospace;
+
+  font-size: 11px;
+
+  cursor: pointer;
+
+  transition: gap 0.35s var(--ease);
+}
+
+.rec-credential:hover {
+  gap: 13px;
+}
+
+/* ============================================================
+   TIMELINE CONTROLS
+   ============================================================ */
+
+.rec-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 17px;
+
+  position: relative;
+
+  z-index: 6;
+}
+
+.rec-control {
+  width: 43px;
+  height: 43px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--panel);
+
+  border: 1px solid var(--panel-line-strong);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  color: var(--text-dim);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    color 0.35s ease,
+    background 0.35s ease;
+}
+
+.rec-control svg {
+  width: 19px;
+  height: 19px;
+}
+
+.rec-control:hover {
+  color: var(--teal);
+
+  border-color: rgba(45, 226, 198, 0.4);
+
+  background: rgba(45, 226, 198, 0.08);
+
+  transform: scale(1.1);
+
+  box-shadow:
+    0 0 20px rgba(45, 226, 198, 0.12);
+}
+
+.rec-control:active {
+  transform: scale(0.94);
+}
+
+.rec-control:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.rec-play {
+  width: 49px;
+  height: 49px;
+
+  color: var(--teal);
+
+  border-color: rgba(45, 226, 198, 0.25);
+}
+
+.rec-control-line {
+  width: 62px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    var(--teal),
+    var(--violet)
+  );
+
+  opacity: 0.25;
+}
+
+.rec-hint {
+  margin-top: 14px;
+
+  text-align: center;
+
+  font-family: "JetBrains Mono", monospace;
+
+  font-size: 11px;
+
+  color: var(--text-dim);
+
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   CERTIFICATE PREVIEW
+   ============================================================ */
+
+#recDialog {
+  position: fixed;
+
+  inset: 0;
+
+  width: min(850px, 92vw);
+
+  max-height: 88dvh;
+
+  margin: auto;
+  padding: 0;
+
+  overflow: auto;
+
+  overscroll-behavior: contain;
+
+  border-radius: 25px;
+
+  background: var(--bg-2);
+
+  color: var(--text);
+
+  border: 1px solid var(--panel-line-strong);
+
+  box-shadow: 0 35px 100px rgba(0, 0, 0, 0.5);
+}
+
+#recDialog[open] {
+  animation: recDialogOpen 0.5s var(--ease);
+}
+
+@keyframes recDialogOpen {
+
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+}
+
+#recDialog::backdrop {
+  background: rgba(3, 5, 12, 0.76);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+#recImage {
+  width: 100%;
+  max-height: 70dvh;
+
+  object-fit: contain;
+
+  display: block;
+
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.rec-dialog-info {
+  padding: 22px 28px;
+}
+
+.rec-dialog-info h3 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.rec-dialog-info p {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.rec-close {
+  position: absolute;
+
+  top: 18px;
+  right: 18px;
+
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: rgba(8, 10, 18, 0.78);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  color: white;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    transform 0.4s var(--ease);
+}
+
+.rec-close:hover {
+  color: #2de2c6;
+  transform: rotate(90deg);
+}
+
+/* ============================================================
+   LIGHT MODE
+   ============================================================ */
+
+[data-theme="light"] .rec-card {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+[data-theme="light"] .rec-year {
+  opacity: 0.05;
+}
+
+[data-theme="light"] .rec-item.active .rec-card {
+  box-shadow: 0 15px 40px rgba(20, 40, 80, 0.1);
+}
+
+/* ============================================================
+   TABLET AND MOBILE
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+  #recognition {
+    min-height: auto;
+    padding: 95px 0 70px;
+  }
+
+  .rec-viewport {
+    height: 600px;
+  }
+
+  .rec-card {
+    width: 285px;
+    padding: 20px;
+  }
+
+  .rec-title {
+    font-size: 19px;
+  }
+
+  .rec-year {
+    font-size: 30vw;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  #recognition .recognition-heading {
+    width: 88%;
+    align-items: flex-start;
+  }
+
+  #recognition .section-title {
+    font-size: 39px;
+  }
+
+  .rec-counter {
+    display: none;
+  }
+
+  .rec-viewport {
+    width: 94%;
+    margin: 5px auto;
+    height: 580px;
+
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 4%,
+      black 96%,
+      transparent
+    );
+
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 4%,
+      black 96%,
+      transparent
+    );
+  }
+
+  .rec-card {
+    width: min(275px, 78vw);
+
+    border-radius: 19px;
+
+    padding: 18px;
+  }
+
+  .rec-title {
+    font-size: 18px;
+  }
+
+  .rec-year {
+    font-size: 34vw;
+  }
+
+  .rec-control-line {
+    width: 38px;
+  }
+
+  .rec-control {
+    width: 44px;
+    height: 44px;
+  }
+
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rec-card,
+  .rec-stem,
+  .rec-year,
+  .rec-node,
+  .rec-node::after,
+  #recDialog {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* HOMEPAGE PROFILE PICTURE */
+#avatarImg {
+  position: absolute;
+  width: 105%;
+  height: 105%;
+  max-width: none;
+  top: 0;
+  left: -2.5%;
+  object-fit: cover;
+  object-position: 50% 11.74%;
+  transform: none;
+  filter:
+    contrast(1.06)
+    saturate(0.95)
+    brightness(0.98);
+  transition:
+    width 0.7s var(--ease),
+    height 0.7s var(--ease),
+    left 0.7s var(--ease);
+}
+/* High-resolution hover zoom */
+.avatar:hover #avatarImg {
+  width: 213%;
+  height: 213%;
+  left: -56.5%;
+
+  transform: none;
+}
+/* ABOUT SECTION — SOFT BACKGROUND BLUR */
+.about-text-blur {
+  position: relative;
+  z-index: 1;
+}
+.about-text-blur::before {
+  content: "";
+
+  position: absolute;
+  inset: -25px -30px;
+
+  z-index: -1;
+
+  background: rgba(5, 6, 10, 0.35);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-radius: 30px;
+
+  /* Soft fading edges */
+
+  mask-image: radial-gradient(
+    ellipse 75% 80% at center,
+    black 55%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 80% at center,
+    black 55%,
+    transparent 100%
+  );
+
+  pointer-events: none;
+}
+/* Light mode */
+[data-theme="light"] .about-text-blur::before {
+  background: rgba(238, 241, 246, 0.4);
+}
+
 </style>
 </head>
 <body class="is-loading">
@@ -2363,32 +4645,32 @@ html::-webkit-scrollbar-corner {
     <div class="hero-copy">
       <div class="hero-status"><span class="live"></span> High school senior · Class of 2027</div>
       <h1>
-        <span class="line"><span style="animation-delay:.1s">Building</span></span>
-        <span class="line"><span class="grad" style="animation-delay:.22s">cool stuff,</span></span>
-        <span class="line"><span style="animation-delay:.34s">one line at a time.</span></span>
+        <span class="line"><span style="animation-delay:.1s">Driven by</span></span>
+        <span class="line"><span class="grad" style="animation-delay:.22s">curiosity,</span></span>
+        <span class="line"><span style="animation-delay:.34s">Defined by innovation.</span></span>
       </h1>
       <div class="hero-role mono">&gt; <span class="tw" id="typewriter"></span><span class="term-cursor" style="display:inline-block;vertical-align:middle"></span></div>
-      <p class="hero-desc">I'm <b style="color:var(--text)">Dhruv Singh</b>, a high school student who loves building websites, games, and little tech projects. I'm still learning, but I'm having a ton of fun along the way.</p>
+      <p class="hero-desc">I'm <b style="color:var(--text)">Dhruv Singh</b>, an aspiring computer engineer passionate about robotics, artificial intelligence, and software development. I bring ideas to life by integrating hardware and software.</p>
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary" data-cursor data-magnetic data-ripple>View work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         <a href="#contact" class="btn btn-ghost" data-cursor data-magnetic>Get in touch</a>
       </div>
       <div class="hero-stats">
         <div><span class="counter" data-to="1">0</span><small>Years coding</small></div>
-        <div><span class="counter" data-to="4" data-suffix="+">0</span><small>Projects built</small></div>
-        <div><span class="counter" data-to="9" data-suffix="">0</span><small>Clubs joined</small></div>
+        <div><span class="counter" data-to="10" data-suffix="+">0</span><small>Projects built</small></div>
+        <div><span class="counter" data-to="14" data-suffix="">0</span><small>Clubs joined</small></div>
       </div>
     </div>
 
     <div class="avatar-wrap" id="avatarWrap">
       <div class="float-chip chip-1"><b>Python</b> · JS · HTML</div>
-      <div class="float-chip chip-2"><b>honor roll</b> student</div>
+      <div class="float-chip chip-2"><b>goetz club</b> student</div>
       <div class="float-chip chip-3"><b>{ }</b> still learning</div>
       <div class="avatar" id="avatar">
           <img id="avatarImg" src="nom.jpeg" alt="Profile">
           <div class="scan"></div>
       </div>
-      <div class="avatar-badge"><span class="live"></span> Open to collabs</div>
+      <div class="avatar-badge"><span class="live"></span> Open to opportunities</div>
     </div>
   </div>
   <div class="scroll-ind"><div class="mouse"></div><span>Scroll</span></div>
@@ -2406,22 +4688,24 @@ html::-webkit-scrollbar-corner {
 <section id="about">
   <div class="wrap">
     <div class="reveal"><span class="eyebrow">01 / About</span></div>
-    <h2 class="section-title reveal reveal-d1">Student by day,<br>coder by night.</h2>
+    <h2 class="section-title reveal reveal-d1">Coder by passion,<br>engineer by ambition.</h2>
     <div class="about-grid">
       <div class="about-bio reveal reveal-d2">
-        <p>I've spent the last few years falling in love with <b>code and design</b>, building websites and small apps, then tweaking them until they feel just right.</p>
-        <p>My happy place is making something from nothing: a game, a website, a robotics project. I care about the <b>little details</b> that make a project feel polished — even the ones nobody notices.</p>
-        <p>When I'm not coding, I'm at robotics club, hanging out with friends, or going down YouTube rabbit holes learning something new.</p>
+        <div class="about-text-blur">
+          <p>I've always been curious about what happens behind the scenes of everyday technology. From the circuits inside a device to the code that controls it, I'm fascinated by how <b>hardware and software work together</b> to solve real-world problems.</p>
+          <p>My goal is to turn everyday challenges into opportunities for innovation, designing <b>practical and intelligent solutions</b> that make people's lives easier.</p>
+          <p>Through robotics, I've taken that interest beyond the screen, exploring how software can control physical mechanisms and respond to real-world conditions. It's this connection between <b>intelligent software and physical systems</b> that drives my ambition to pursue computer engineering.</p>
+        </div>
         <div class="stat-grid">
-          <div class="card"><div class="num counter" data-to="24" data-suffix="K">0</div><small>Lines of code written</small></div>
-          <div class="card"><div class="num counter" data-to="99.9" data-suffix="%">0</div><small>Curiosity level</small></div>
+          <div class="card"><div class="num counter" data-to="152" data-suffix=" Hrs">0</div><small>Career Education Council Co-op</small></div>
+          <div class="card"><div class="num counter" data-to="160" data-suffix="+">0</div><small>Volunteer hours</small></div>
         </div>
       </div>
       <div class="timeline reveal reveal-d3">
-        <div class="tl-item"><div class="yr">2026 — NOW</div><h4>Senior Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Balancing high school finals with late-night coding sessions and building modern web apps.</p></div>
-        <div class="tl-item"><div class="yr">2025 — 2026</div><h4>Junior Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Diving deeper into computer science, leading the robotics club, and building projects on weekends.</p></div>
-        <div class="tl-item"><div class="yr">2024 — 2025</div><h4>Sophomore Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Took my first real CS class, taught myself web development, and built my first few websites.</p></div>
-        <div class="tl-item"><div class="yr">2023 — 2024</div><h4>Freshman Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Wrote my first lines of code, fell down the coding rabbit hole, and never looked back.</p></div>
+        <div class="tl-item"><div class="yr">2026 — NOW</div><h4>Senior Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Developing an autonomous competition robot, and preparing to pursue computer engineering at university.</p></div>
+        <div class="tl-item"><div class="yr">2025 — 2026</div><h4>Junior Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Competed in Skills Ontario Robotics Competition, participated in the DPCDSB Game Development Competition and completed an iOS development co-op.</p></div>
+        <div class="tl-item"><div class="yr">2024 — 2025</div><h4>Sophomore Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Expanded my programming knowledge and became involved in community leadership through the Hazel McCallion Central Library Teen Advisory Group and Heartfulness Institute.</p></div>
+        <div class="tl-item"><div class="yr">2023 — 2024</div><h4>Freshman Year</h4><div class="co">Father Michael Goetz SSC School</div><p>Began exploring technology, programming and extracurricular opportunities that helped shape my interest in engineering.</p></div>
       </div>
     </div>
   </div>
@@ -2578,6 +4862,122 @@ html::-webkit-scrollbar-corner {
     <div class="services-grid reveal reveal-d3" id="servicesGrid"></div>
   </div>
 </section>
+
+<!-- ================ RECOGNITION & AWARDS =================== -->
+<section id="recognition">
+  <div class="recognition-heading wrap">
+    <div>
+      <div class="reveal">
+        <span class="eyebrow">
+          05 / Recognition
+        </span>
+      </div>
+      <h2 class="section-title reveal reveal-d1">
+        Milestones along the way.
+      </h2>
+      <p class="section-sub reveal reveal-d2">
+        The achievements, awards and certifications
+        that have shaped my journey so far.
+      </p>
+    </div>
+    <!-- CURRENT MILESTONE COUNTER -->
+    <div class="rec-counter">
+      <span id="recCurrent">01</span>
+      <span class="rec-counter-line"></span>
+      <span id="recTotal">08</span>
+    </div>
+  </div>
+  <!-- TIMELINE VIEWPORT -->
+  <div class="rec-viewport"
+       id="recViewport"
+       tabindex="0"
+       role="region"
+       aria-label="Recognition timeline">
+    <!-- LARGE BACKGROUND YEAR -->
+    <div class="rec-year"
+         id="recYear"
+         aria-hidden="true">
+      2023
+    </div>
+    <!-- AMBIENT LIGHTING -->
+    <div class="rec-ambient"></div>
+    <!-- MOVING TIMELINE -->
+    <div class="rec-track" id="recTrack">
+      <div class="rec-baseline"></div>
+      <div class="rec-progress" id="recProgress"></div>
+      <!-- Achievement cards generated automatically -->
+    </div>
+  </div>
+  <!-- TIMELINE CONTROLS -->
+  <div class="rec-controls">
+    <button class="rec-control"
+            id="recPrev"
+            type="button"
+            aria-label="Previous achievement"
+            data-cursor>
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.8"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+        <path d="M19 12H5"/>
+        <path d="M12 19L5 12L12 5"/>
+      </svg>
+    </button>
+    <div class="rec-control-line"></div>
+    <button class="rec-control rec-play"
+            id="recPlay"
+            type="button"
+            aria-label="Pause timeline"
+            data-cursor>
+    </button>
+    <div class="rec-control-line"></div>
+    <button class="rec-control"
+            id="recNext"
+            type="button"
+            aria-label="Next achievement"
+            data-cursor>
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.8"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+        <path d="M5 12H19"/>
+        <path d="M12 5L19 12L12 19"/>
+      </svg>
+    </button>
+  </div>
+  <div class="rec-hint">
+    Scroll or drag to explore
+  </div>
+</section>
+<!-- CERTIFICATE PREVIEW -->
+<dialog id="recDialog"
+        aria-label="Achievement preview"
+        data-lenis-prevent>
+  <button class="rec-close"
+          id="recClose"
+          type="button"
+          aria-label="Close certificate"
+          data-cursor>
+    <svg width="20" height="20"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round">
+      <path d="M18 6L6 18"/>
+      <path d="M6 6L18 18"/>
+    </svg>
+  </button>
+  <img id="recImage" alt="">
+  <div class="rec-dialog-info">
+    <h3 id="recDialogTitle"></h3>
+    <p id="recDialogOrg"></p>
+  </div>
+</dialog>
 
 <!-- ===== TESTIMONIALS ===== -->
 <section id="testimonials">
@@ -2883,16 +5283,16 @@ const PROJECTS=[
    desc:'Inspired by Iron Man’s J.A.R.V.I.S., I built a personal AI assistant that responds to voice and text commands, automates everyday tasks, and answers questions.',
    tags:['Python','Java','HTML','CSS'],stats:[['6 months','Development'],['2','Input Methods'],['100%','Independently Built']],demo:'https://gamerpro-958.github.io/frontend-jarvis/',demoLabel:'Live demo ↗',code:'https://github.com/GamerPro-958/frontend-jarvis',codeLabel:'Source code'},
 
-  {id:'p2',cat:'apps',tag:'iOS APP DEVELOPMENT',title:'StudentOS',cls:'',media:'ph v2',
+  {id:'p2',cat:'apps',tag:'iOS APP DEVELOPMENT',title:'StudentOS',cls:'',media:'ph studentos',
    desc:'Developed during my co-op with the Career Education Council, StudentOS is an all-in-one student productivity app featuring assignment management, grade tracking, academic planning, and Google Classroom integration.',
    tags:['SwiftUI','Xcode','OAuth'],stats:[['153.5 hrs','Co-op Experience'],['1 Month','Co-op Duration'],['iOS','Platform']],demo:'#',demoLabel:'Try StudentOS ↗',code:'#',codeLabel:'Source code'},
   
    /* ============================================================
    ICARUS
    ============================================================ */
-  {id:'p3',cat:'games',tag:'GAME DEVELOPMENT',title:'ICARUS',cls:'',media:'ph v3',
+  {id:'p3',cat:'games',tag:'GAME DEVELOPMENT',title:'ICARUS',cls:'',media:'ph icarus',
    desc:'Collaborated with a team to develop ICARUS for the DPCDSB Game Development Competition, combining creative design, programming, and interactive gameplay to bring our vision to life.',
-   tags:['Game Design','Programming','Teamwork'],stats:[['20 hrs','Time Invested'],['2026','Competition Year'],['Team','Development']],demo:'#',demoLabel:'Download game ↓',code:'#',codeLabel:'Source code',
+   tags:['Game Design','Programming','Teamwork'],stats:[['20 hrs','Time Invested'],['2026','Competition Year'],['Team','Development']],demo:'downloads/Icarus.exe',demoLabel:'Download game ↓',code:'#',codeLabel:'Source code', download:true,
    /* TEAM INFORMATION */
    teamName:'ICARUS · DPCDSB Game Development 2026',
    team:[
@@ -3105,13 +5505,13 @@ const PROJECTS=[
    ]
   },
 
-  {id:'p6',cat:'web',tag:'WEB DEVELOPMENT',title:'Personal Portfolio',cls:'',media:'ph',
+  {id:'p6',cat:'web',tag:'WEB DEVELOPMENT',title:'Personal Portfolio',cls:'',media:'ph personal-portfolio',
    desc:'Designed and developed an interactive portfolio to showcase my engineering journey through real-time 3D graphics, smooth scrolling, custom animations, and a functional command-line interface.',
    tags:['HTML','CSS','JavaScript','Three.js'],stats:[['3D','Interactive Graphics'],['2','Colour Themes'],['7','Projects Showcased']],demo:'#',demoLabel:'Live website ↗',code:'#',codeLabel:'Source code'},
 
-  {id:'p7',cat:'robotics',tag:'AUTONOMOUS ROBOTICS',title:'Line-Following Robot',cls:'wide',media:'ph v2',
+  {id:'p7',cat:'robotics',tag:'AUTONOMOUS ROBOTICS',title:'Line-Following Robot',cls:'wide',media:'ph line-following',
    desc:'Designed and programmed an autonomous robot capable of detecting and following a black line using sensors, real-time motor adjustments, and feedback-based navigation.',
-   tags:['Arduino','C++','Sensors'],stats:[['2','Drive Motors'],['Real-Time','Sensor Feedback'],['Auto','Navigation Mode']],demo:'#',demoLabel:'View gallery ↗',code:'#',codeLabel:'Source code'},
+   tags:['Arduino','C++','Sensors'],stats:[['2','Drive Motors'],['Real-Time','Sensor Feedback'],['Auto','Navigation Mode']],demo:'#',demoLabel:'View gallery ↗',code:'https://docs.google.com/document/d/1hZ6cAuIri8VDMLjMu07edZA2sqh-tclxGvskmJwlCZs/edit?tab=t.0',codeLabel:'Source code'},
 ];
 
 /* render skills */
@@ -3154,16 +5554,83 @@ const PROJECTS=[
    5b. SERVICES / TESTIMONIALS / BLOG  (edit me)
    ============================================================ */
 const SERVICES=[
-  {title:'Coding & Web Dev',icon:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
-   desc:'Building websites, games, and little apps in my free time — and learning something new with every project.',
-   points:['Websites with HTML, CSS & JS','Games and tools in Python','Always picking up new skills']},
-  {title:'Robotics Club',icon:'M13 2 3 14h7l-1 8 10-12h-7l1-8z',
-   desc:'Part of my school robotics team. We design, build, and code robots for competitions.',
-   points:['Arduino programming','Building & wiring robots','Regional competitions']},
-  {title:'Math, Debate & More',icon:'M12 3 2 8l10 5 10-5-10-5zM2 14l10 5 10-5',
-   desc:'When I am not coding, I am keeping busy with clubs, classes, and a little friendly competition.',
-   points:['Math team & tutoring','Debate club','Helping friends with code']},
+  /* 01 — ROBOTICS */
+  {
+    title:'Robotics & Engineering',
+
+    icon:'M12 2v4M5 6h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM8 11v2M16 11v2M8 16h8M1 10v6M23 10v6',
+
+    desc:'Exploring the relationship between hardware and software through competitive robotics and autonomous systems.',
+
+    points:[
+      'Skills Ontario Robotics 2026 & 2027',
+      'Goetz Robotics Club',
+      'ICT Specialist High Skills Major'
+    ]
+  },
+  /* 02 — LEADERSHIP */
+  {
+    title:'Student Leadership',
+
+    icon:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+
+    desc:'Representing students and promoting inclusivity through cultural initiatives, school events and student engagement.',
+
+    points:[
+      'Minister of Diversity',
+      'Asian Heritage Club Executive',
+      'Student Council Representative'
+    ]
+  },
+  /* 03 — SPORTS */
+  {
+    title:'Competitive Sports',
+
+    icon:'M8 21h8M12 17v4M6 4h12v7a6 6 0 0 1-12 0V4zM6 6H3v3a4 4 0 0 0 4 4M18 6h3v3a4 4 0 0 1-4 4',
+
+    desc:'Representing my school through competitive badminton while developing discipline, resilience and sportsmanship.',
+
+    points:[
+      'Goetz Varsity Badminton',
+      'ROPSSAA Semifinalist',
+      'Badminton Team MVP'
+    ]
+  },
+  /* 04 — COMPETITIONS */
+  {
+    title:'Coding & Competitions',
+    icon:'M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21',
+    desc:'Challenging myself through programming competitions, collaborative game development and independent software projects.',
+    points:[
+      'Canadian Computing Competition',
+      'DPCDSB Game Development Competition',
+      'Independent Software Development'
+    ]
+  },
+  /* 05 — COMMUNITY */
+  {
+    title:'Community Involvement',
+    icon:'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z',
+    desc:'Giving back through volunteering, youth engagement and creating recreational opportunities for my community.',
+    points:[
+      'Hazel McCallion Central Library TAG',
+      'Heartfulness Institute',
+      '160+ Volunteer Hours'
+    ]
+  },
+  /* 06 — MEDIA */
+  {
+    title:'Photography & Media',
+    icon:'M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 9a4 4 0 1 0 0 8 4 4 0 1 0 0-8',
+    desc:'Exploring the creative side of technology through photography, audiovisual production and capturing school experiences.',
+    points:[
+      'Goetz Photography Club',
+      'Audio-Visual Crew',
+      'School Event Photography'
+    ]
+  }
 ];
+
 const TESTIMONIALS=[
   {q:"Dhruv consistently goes beyond expectations when working on projects. His ability to turn ideas into functional apps is impressive, especially at his age.",n:"Ms. Carter",r:"Co-op Supervisor",i:"MC"},
   {q:"Whenever our group had a technical problem, Dhruv was usually the first person looking for a solution. He's hardworking, patient, and always willing to help.",n:"Ethan R.",r:"Classmate",i:"ER"},
@@ -4524,13 +6991,27 @@ function openModal(p){
   // Primary button
   $('#mDemo').href = p.demo;
   $('#mDemo').textContent = p.demoLabel || 'Live demo ↗';
-  $('#mDemo').target = '_blank';
-  $('#mDemo').rel = 'noopener noreferrer';
+  if (p.download) {
+    $('#mDemo').setAttribute('download', 'Icarus.exe');
+    $('#mDemo').removeAttribute('target');
+  } else {
+    $('#mDemo').removeAttribute('download');
+    $('#mDemo').target = '_blank';
+    $('#mDemo').rel = 'noopener noreferrer';
+  }
   // Secondary button
   $('#mCode').href = p.code;
   $('#mCode').textContent = p.codeLabel || 'Source code';
   $('#mCode').target = '_blank';
   $('#mCode').rel = 'noopener noreferrer';
+
+  // Windows-only game download
+  const isWindows = /Windows/i.test(navigator.userAgent);
+  if (p.download && !isWindows) {
+    $('#mDemo').style.display = 'none';
+  } else {
+    $('#mDemo').style.display = '';
+  }
 
   $('#mDemo').target = '_blank';
   $('#mDemo').rel = 'noopener noreferrer';
@@ -4585,7 +7066,16 @@ function animateCount(el){
    ============================================================ */
 (function(){
   const el=$('#typewriter');
-  const roles=['Student','Coder','Robotics Nerd','Lifelong Learner','Problem Solver'];
+  const roles = [
+  'Aspiring Computer Engineer',
+  'iOS Developer',
+  'Robotics Developer',
+  'AI Enthusiast',
+  'Software Developer',
+  'Game Developer',
+  'Problem Solver',
+  'Lifelong Learner'
+  ];
   let r=0,c=0,del=false;
   (function type(){
     const word=roles[r];
@@ -4970,6 +7460,2480 @@ window.addEventListener("scroll", () => {
 
 }, { passive: true });
 </script>
+
+<script>
+/* ============================================================
+   ACTIVITIES — 3D SPIRAL ENTRANCE
+   ============================================================ */
+(function activitySpiral() {
+  const grid = document.getElementById('servicesGrid');
+  if (!grid) return;
+  if (!window.gsap || !window.ScrollTrigger) return;
+  if (grid.dataset.spiralReady) return;
+  const cards = Array.from(
+    grid.querySelectorAll('.service')
+  );
+  if (!cards.length) return;
+  grid.dataset.spiralReady = 'true';
+  gsap.registerPlugin(ScrollTrigger);
+  /* ==========================================================
+     ANIMATION SETTINGS
+     ========================================================== */
+  const config = {
+    radius: 210,
+    depth: 380,
+    rotation: 48,
+    verticalTravel: 145,
+    perspective: 1200,
+    smoothness: 0.85,
+    stagger: 0.12,
+    startingScale: 0.72
+  };
+  /* ==========================================================
+     REMOVE DEFAULT REVEAL FROM GRID ONLY
+     ========================================================== */
+  grid.classList.remove(
+    'reveal',
+    'reveal-d3'
+  );
+  grid.style.opacity = '1';
+  grid.style.transform = 'none';
+  /* ==========================================================
+     CREATE INDEPENDENT ANIMATION WRAPPERS
+     ========================================================== */
+  const wrappers = cards.map(card => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'activity-orbit';
+    card.parentNode.insertBefore(wrapper, card);
+    wrapper.appendChild(card);
+    return wrapper;
+  });
+  /* ==========================================================
+     RESPONSIVE ANIMATION
+     ========================================================== */
+  const mm = gsap.matchMedia();
+  mm.add({
+    desktop: '(min-width: 1051px)',
+    tablet: '(min-width: 651px) and (max-width: 1050px)',
+    mobile: '(max-width: 650px)',
+    reduced: '(prefers-reduced-motion: reduce)'
+  }, context => {
+    const {
+      desktop,
+      tablet,
+      mobile,
+      reduced
+    } = context.conditions;
+    /* Accessibility */
+    if (reduced) {
+      gsap.set(wrappers, {
+        clearProps: 'transform,opacity,visibility'
+      });
+      return;
+    }
+    /* ========================================================
+       MOBILE ANIMATION
+       ======================================================== */
+    if (mobile) {
+      wrappers.forEach((wrapper, index) => {
+        const direction = index % 2 === 0 ? -1 : 1;
+        gsap.fromTo(
+          wrapper,
+          {
+            x: direction * 24,
+            y: 65,
+            rotationY: direction * 18,
+            rotationX: 8,
+            transformPerspective: 900,
+            scale: 0.92,
+            autoAlpha: 0
+          },
+          {
+            x: 0,
+            y: 0,
+            rotationY: 0,
+            rotationX: 0,
+            scale: 1,
+            autoAlpha: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: grid,
+              start: () =>
+                'top+=' + wrapper.offsetTop + ' 96%',
+              end: () =>
+                'top+=' + wrapper.offsetTop + ' 62%',
+              scrub: 0.55,
+              invalidateOnRefresh: true
+            }
+          }
+        );
+      });
+      return;
+    }
+    const columns = desktop ? 3 : 2;
+    const radius = desktop
+      ? config.radius
+      : config.radius * 0.6;
+    const depth = desktop
+      ? config.depth
+      : config.depth * 0.7;
+    const rotation = desktop
+      ? config.rotation
+      : config.rotation * 0.75;
+    const totalRows = Math.ceil(
+      wrappers.length / columns
+    );
+    /* Animate each row independently */
+    for (let row = 0; row < totalRows; row++) {
+      const rowCards = wrappers.slice(
+        row * columns,
+        (row + 1) * columns
+      );
+      const firstCard = rowCards[0];
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: grid,
+          start: () =>
+            'top+=' + firstCard.offsetTop + ' 98%',
+          end: () =>
+            'top+=' + firstCard.offsetTop + ' 48%',
+          scrub: config.smoothness,
+          invalidateOnRefresh: true
+        }
+      });
+      rowCards.forEach((wrapper, column) => {
+        const index = row * columns + column;
+        /* Different position along the spiral */
+        const angle =
+          (index / wrappers.length) *
+          Math.PI * 2;
+        /*
+          Alternate the direction between rows
+        */
+        const direction = row % 2 === 0 ? 1 : -1;
+        /*
+          Calculate starting point
+        */
+        const startX =
+          Math.cos(angle) * radius;
+        const startY =
+          config.verticalTravel +
+          Math.sin(angle) * 65;
+        const startZ =
+          -depth - Math.abs(Math.sin(angle)) * 100;
+        const startRotationY =
+          Math.cos(angle) * rotation * direction;
+        const startRotationX =
+          Math.sin(angle) * 20 + 12;
+        const midpointAngle =
+          angle + direction * Math.PI * 0.65;
+        const midpointX =
+          Math.cos(midpointAngle) * radius * 0.45;
+        const midpointY =
+          55 + Math.sin(midpointAngle) * 38;
+        const delay =
+          column * config.stagger;
+        /* Starting 3D position */
+        gsap.set(wrapper, {
+          transformPerspective: config.perspective,
+          transformOrigin: '50% 50%',
+          x: startX,
+          y: startY,
+          z: startZ,
+          rotationY: startRotationY,
+          rotationX: startRotationX,
+          rotationZ: Math.sin(angle) * 8,
+          scale: config.startingScale,
+          autoAlpha: 0,
+          force3D: true
+        });
+        /* PHASE 1 — Enter the spiral */
+        timeline.to(wrapper, {
+          x: midpointX,
+          y: midpointY,
+          z: -depth * 0.35,
+          rotationY:
+            Math.cos(midpointAngle) * rotation * 0.45,
+          rotationX: 7,
+          rotationZ:
+            Math.sin(midpointAngle) * 3,
+          scale: 0.9,
+          autoAlpha: 0.8,
+          duration: 0.55,
+          ease: 'power1.inOut'
+        }, delay);
+        /* PHASE 2 — Settle into final grid */
+        timeline.to(wrapper, {
+          x: 0,
+          y: 0,
+          z: 0,
+          rotationY: 0,
+          rotationX: 0,
+          rotationZ: 0,
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.75,
+          ease: 'power2.out'
+        }, delay + 0.55);
+      });
+    }
+  });
+  /* ==========================================================
+     REFRESH AFTER PAGE LOAD
+     ========================================================== */
+  function refreshActivityPositions() {
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+  }
+  if (document.readyState === 'complete') {
+    refreshActivityPositions();
+  } else {
+    window.addEventListener(
+      'load',
+      refreshActivityPositions,
+      { once: true }
+    );
+  }
+  if (document.fonts) {
+    document.fonts.ready.then(
+      refreshActivityPositions
+    );
+  }
+})();
+</script>
+
+<script>
+
+/* ============================================================
+   VOICES — INFINITE FLOATING TESTIMONIAL MARQUEE
+   ============================================================ */
+
+(function initVoicesMarquee() {
+
+  const track = document.getElementById('tstGrid');
+
+  if (!track || track.dataset.marqueeReady) return;
+
+  const originalCards = Array.from(
+    track.querySelectorAll('.tst')
+  );
+
+  if (originalCards.length < 2) return;
+
+  track.dataset.marqueeReady = 'true';
+
+  /* ==========================================================
+     CUSTOMIZABLE SETTINGS
+     ========================================================== */
+
+  const settings = {
+
+    desktopSpeed: 32,
+
+    mobileSpeed: 23,
+
+    smoothness: 0.09,
+
+    dragSensitivity: 1.15,
+
+    resumeDelay: 1200
+
+  };
+
+  /* ==========================================================
+     CREATE MARQUEE VIEWPORT
+     ========================================================== */
+
+  const viewport = document.createElement('div');
+
+  viewport.className =
+    'voices-viewport reveal reveal-d2';
+
+  viewport.setAttribute('role', 'region');
+
+  viewport.setAttribute(
+    'aria-label',
+    'Testimonials'
+  );
+
+  viewport.tabIndex = 0;
+
+  track.parentNode.insertBefore(viewport, track);
+
+  viewport.appendChild(track);
+
+  // Move reveal animation to the outer container
+
+  track.classList.remove(
+    'reveal',
+    'reveal-d2',
+    'in'
+  );
+
+  track.classList.add('voices-track');
+
+  /* ==========================================================
+     REVEAL ON SCROLL
+     ========================================================== */
+
+  const revealObserver = new IntersectionObserver(
+
+    entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          viewport.classList.add('in');
+
+          revealObserver.disconnect();
+
+        }
+
+      });
+
+    },
+
+    {
+      threshold: 0.08
+    }
+
+  );
+
+  revealObserver.observe(viewport);
+
+  /* ==========================================================
+     CREATE SEAMLESS COPIES
+     ========================================================== */
+
+  function createCopies() {
+
+    originalCards.forEach(card => {
+
+      const clone = card.cloneNode(true);
+
+      clone.setAttribute('aria-hidden', 'true');
+
+      clone.setAttribute('data-voice-clone', 'true');
+
+      clone.removeAttribute('data-tilt');
+
+      clone.removeAttribute('id');
+
+      // Prevent duplicate IDs and keyboard stops
+
+      clone.querySelectorAll('[id]').forEach(el => {
+
+        el.removeAttribute('id');
+
+      });
+
+      clone.querySelectorAll(
+        'a, button, input, [tabindex]'
+      ).forEach(el => {
+
+        el.tabIndex = -1;
+
+      });
+
+      // Remove any inherited tilt positioning
+
+      clone.style.transform = '';
+
+      track.appendChild(clone);
+
+    });
+
+  }
+
+  // Additional copies ensure seamless looping
+
+  createCopies();
+  createCopies();
+
+  /* ==========================================================
+     CREATE PLAY / PAUSE BUTTON
+     ========================================================== */
+
+  const controls = document.createElement('div');
+
+  controls.className = 'voices-controls';
+
+  const toggle = document.createElement('button');
+
+  toggle.type = 'button';
+
+  toggle.className = 'voices-toggle';
+
+  toggle.setAttribute('data-cursor', '');
+
+  const pauseIcon = `
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round">
+
+      <path d="M8 5V19"/>
+      <path d="M16 5V19"/>
+
+    </svg>
+
+  `;
+
+  const playIcon = `
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+      <path d="M8 5L19 12L8 19Z"/>
+
+    </svg>
+
+  `;
+
+  controls.appendChild(toggle);
+
+  viewport.after(controls);
+
+  /* ==========================================================
+     ANIMATION VARIABLES
+     ========================================================== */
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
+
+  let manuallyPaused = reducedMotion.matches;
+
+  let hovering = false;
+
+  let dragging = false;
+
+  let keyboardFocus = false;
+
+  let visible = false;
+
+  let position = 0;
+
+  let loopWidth = 0;
+
+  let currentSpeed = 0;
+
+  let lastTime = 0;
+
+  let resumeAt = 0;
+
+  let animationFrame = null;
+
+  let pointerId = null;
+
+  let startX = 0;
+
+  let startY = 0;
+
+  let startPosition = 0;
+
+  /* ==========================================================
+     BUTTON STATUS
+     ========================================================== */
+
+  function updateToggle() {
+
+    toggle.innerHTML = manuallyPaused
+      ? playIcon
+      : pauseIcon;
+
+    toggle.setAttribute(
+      'aria-label',
+      manuallyPaused
+        ? 'Play testimonials'
+        : 'Pause testimonials'
+    );
+
+    toggle.title = manuallyPaused
+      ? 'Play testimonials'
+      : 'Pause testimonials';
+
+  }
+
+  updateToggle();
+
+  toggle.addEventListener('click', () => {
+
+    manuallyPaused = !manuallyPaused;
+
+    currentSpeed = 0;
+
+    resumeAt = 0;
+
+    updateToggle();
+
+    startAnimation();
+
+  });
+
+  /* ==========================================================
+     MEASURE TRACK
+     ========================================================== */
+
+  function measureTrack() {
+
+    const oldWidth = loopWidth;
+
+    const firstCard = originalCards[0];
+
+    const firstCopy = track.querySelector(
+      '[data-voice-clone]'
+    );
+
+    if (!firstCard || !firstCopy) return;
+
+    loopWidth =
+      firstCopy.offsetLeft -
+      firstCard.offsetLeft;
+
+    if (oldWidth > 0 && loopWidth > 0) {
+
+      position =
+        (position / oldWidth) * loopWidth;
+
+    }
+
+    renderTrack();
+
+  }
+
+  /* ==========================================================
+     SEAMLESS LOOP
+     ========================================================== */
+
+  function renderTrack() {
+
+    if (!loopWidth) return;
+
+    position =
+      ((position % loopWidth) + loopWidth)
+      % loopWidth;
+
+    track.style.transform =
+      `translate3d(${-position}px, 0, 0)`;
+
+  }
+
+  /* ==========================================================
+     MAIN ANIMATION ENGINE
+     ========================================================== */
+
+  function animate(time) {
+
+    animationFrame = null;
+
+    if (!visible || document.hidden) {
+
+      lastTime = 0;
+
+      return;
+
+    }
+
+    const delta = lastTime
+      ? Math.min((time - lastTime) / 1000, 0.05)
+      : 0;
+
+    lastTime = time;
+
+    const speed = window.innerWidth <= 650
+      ? settings.mobileSpeed
+      : settings.desktopSpeed;
+
+    const shouldPause =
+      manuallyPaused ||
+      hovering ||
+      dragging ||
+      keyboardFocus ||
+      voiceExpanded ||
+      time < resumeAt;
+
+    const targetSpeed = shouldPause ? 0 : speed;
+
+    // Smooth acceleration and deceleration
+
+    const smoothing =
+      1 - Math.pow(
+        1 - settings.smoothness,
+        delta * 60
+      );
+
+    currentSpeed +=
+      (targetSpeed - currentSpeed) * smoothing;
+
+    if (!dragging) {
+
+      position += currentSpeed * delta;
+
+      renderTrack();
+
+    }
+
+    if (
+      manuallyPaused &&
+      Math.abs(currentSpeed) < 0.01
+    ) {
+
+      currentSpeed = 0;
+
+      lastTime = 0;
+
+      return;
+
+    }
+
+    animationFrame = requestAnimationFrame(animate);
+
+  }
+
+  function startAnimation() {
+
+    if (
+      animationFrame === null &&
+      visible &&
+      !document.hidden
+    ) {
+
+      animationFrame = requestAnimationFrame(animate);
+
+    }
+
+  }
+
+  /* ==========================================================
+     PAUSE ON HOVER
+     ========================================================== */
+
+  viewport.addEventListener('pointerenter', e => {
+
+    if (e.pointerType === 'mouse') {
+
+      hovering = true;
+
+    }
+
+  });
+
+  viewport.addEventListener('pointerleave', e => {
+
+    if (e.pointerType === 'mouse') {
+
+      hovering = false;
+
+      startAnimation();
+
+    }
+
+  });
+
+  /* ==========================================================
+     MOUSE DRAG + TOUCH SWIPE
+     ========================================================== */
+
+  viewport.addEventListener('pointerdown', e => {
+
+    if (e.button !== 0) return;
+
+    if (pointerId !== null) return;
+
+    pointerId = e.pointerId;
+
+    startX = e.clientX;
+
+    startY = e.clientY;
+
+    startPosition = position;
+
+    currentSpeed = 0;
+
+  });
+
+  viewport.addEventListener('pointermove', e => {
+
+    if (e.pointerId !== pointerId) return;
+
+    const dx = e.clientX - startX;
+
+    const dy = e.clientY - startY;
+
+    if (!dragging) {
+
+      if (Math.abs(dx) < 6) return;
+
+      if (Math.abs(dy) > Math.abs(dx)) return;
+
+      dragging = true;
+
+      viewport.classList.add('dragging');
+
+      viewport.setPointerCapture(e.pointerId);
+
+    }
+
+    position =
+      startPosition -
+      dx * settings.dragSensitivity;
+
+    renderTrack();
+
+  });
+
+  function endDrag(e) {
+
+    if (e.pointerId !== pointerId) return;
+
+    if (viewport.hasPointerCapture(e.pointerId)) {
+
+      viewport.releasePointerCapture(e.pointerId);
+
+    }
+
+    pointerId = null;
+
+    dragging = false;
+
+    viewport.classList.remove('dragging');
+
+    resumeAt =
+      performance.now() + settings.resumeDelay;
+
+    startAnimation();
+
+  }
+
+  window.addEventListener('pointerup', endDrag);
+
+  window.addEventListener('pointercancel', endDrag);
+
+  /* ==========================================================
+     KEYBOARD SUPPORT
+     ========================================================== */
+
+  viewport.addEventListener('focusin', e => {
+
+    if (e.target.matches(':focus-visible')) {
+
+      keyboardFocus = true;
+
+    }
+
+  });
+
+  viewport.addEventListener('focusout', () => {
+
+    keyboardFocus = false;
+
+    startAnimation();
+
+  });
+
+  viewport.addEventListener('keydown', e => {
+
+    const cardWidth =
+      loopWidth / originalCards.length;
+
+    if (e.key === 'ArrowRight') {
+
+      e.preventDefault();
+
+      position += cardWidth;
+
+      currentSpeed = 0;
+
+      renderTrack();
+
+    }
+
+    if (e.key === 'ArrowLeft') {
+
+      e.preventDefault();
+
+      position -= cardWidth;
+
+      currentSpeed = 0;
+
+      renderTrack();
+
+    }
+
+    if (e.key === ' ') {
+
+      e.preventDefault();
+
+      toggle.click();
+
+    }
+
+  });
+
+  /* ==========================================================
+     CURSOR GLOW FOR DUPLICATED CARDS
+     ========================================================== */
+
+  track.querySelectorAll(
+    '[data-voice-clone]'
+  ).forEach(card => {
+
+    card.addEventListener('mousemove', e => {
+
+      const rect = card.getBoundingClientRect();
+
+      card.style.setProperty(
+        '--mx',
+        `${e.clientX - rect.left}px`
+      );
+
+      card.style.setProperty(
+        '--my',
+        `${e.clientY - rect.top}px`
+      );
+
+    });
+
+  });
+
+  /* ==========================================================
+     PERFORMANCE OPTIMIZATION
+     ========================================================== */
+
+  const visibilityObserver =
+    new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        visible = entry.isIntersecting;
+
+        if (visible) {
+
+          lastTime = 0;
+
+          startAnimation();
+
+        }
+
+      });
+
+    }, {
+
+      rootMargin: '100px'
+
+    });
+
+  visibilityObserver.observe(viewport);
+
+  document.addEventListener(
+    'visibilitychange',
+    () => {
+
+      lastTime = 0;
+
+      if (!document.hidden) {
+
+        startAnimation();
+
+      }
+
+    }
+  );
+
+  /* ==========================================================
+     RESPONSIVE RECALCULATION
+     ========================================================== */
+
+  const resizeObserver = new ResizeObserver(() => {
+
+    measureTrack();
+
+  });
+
+  resizeObserver.observe(viewport);
+
+  window.addEventListener('load', measureTrack);
+
+  if (document.fonts) {
+
+    document.fonts.ready.then(measureTrack);
+
+  }
+
+  /* ==========================================================
+     REDUCED MOTION SUPPORT
+     ========================================================== */
+
+  reducedMotion.addEventListener('change', e => {
+
+    manuallyPaused = e.matches;
+
+    currentSpeed = 0;
+
+    updateToggle();
+
+    startAnimation();
+
+  });
+
+  /* ============================================================
+   EXPAND TESTIMONIAL ON CLICK
+   ============================================================ */
+
+  let voiceExpanded = false;
+  let voiceClosing = false;
+  let voiceDragDetected = false;
+  let voiceOpener = null;
+
+  let previousOverflow = '';
+
+  /* Create dialog automatically */
+
+  const voiceDialog = document.createElement('dialog');
+
+  voiceDialog.id = 'voiceDialog';
+
+  voiceDialog.setAttribute(
+    'aria-label',
+    'Expanded testimonial'
+  );
+
+  voiceDialog.setAttribute('data-lenis-prevent', '');
+
+  voiceDialog.innerHTML = `
+
+    <div class="voice-expanded">
+
+      <button class="voice-close"
+              type="button"
+              aria-label="Close testimonial"
+              data-cursor>
+
+        <svg width="19" height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round">
+
+          <path d="M18 6L6 18"/>
+          <path d="M6 6L18 18"/>
+
+        </svg>
+
+      </button>
+
+      <div class="stars"></div>
+
+      <div class="quote"></div>
+
+      <div class="voice-divider"></div>
+
+      <div class="who"></div>
+
+    </div>
+
+  `;
+
+  document.body.appendChild(voiceDialog);
+
+  const voiceClose =
+    voiceDialog.querySelector('.voice-close');
+
+  /* ============================================================
+    OPEN EXPANDED TESTIMONIAL
+    ============================================================ */
+
+  function openVoiceDialog(card) {
+
+    if (
+      voiceExpanded ||
+      voiceClosing ||
+      voiceDialog.open
+    ) return;
+
+    const stars = card.querySelector('.stars');
+    const quote = card.querySelector('.quote');
+    const author = card.querySelector('.who');
+
+    if (!quote || !author) return;
+
+    voiceExpanded = true;
+
+    currentSpeed = 0;
+
+    voiceOpener = card.hasAttribute('data-voice-clone')
+      ? viewport
+      : card;
+
+    // Copy existing testimonial content
+
+    voiceDialog.querySelector('.stars').textContent =
+      stars ? stars.textContent : '';
+
+    voiceDialog.querySelector('.quote').textContent =
+      quote.textContent;
+
+    voiceDialog.querySelector('.who').innerHTML =
+      author.innerHTML;
+
+    // Prevent background scrolling
+
+    previousOverflow =
+      document.documentElement.style.overflow;
+
+    document.documentElement.style.overflow = 'hidden';
+
+    if (typeof lenis !== 'undefined' && lenis) {
+
+      lenis.stop();
+
+    }
+
+    // Open pop-up
+
+    voiceDialog.classList.remove('closing');
+
+    voiceDialog.showModal();
+
+    voiceDialog.scrollTop = 0;
+
+    voiceClose.focus({
+      preventScroll: true
+    });
+
+  }
+
+  /* ============================================================
+    CLOSE EXPANDED TESTIMONIAL
+    ============================================================ */
+
+  function closeVoiceDialog() {
+
+    if (!voiceExpanded || voiceClosing) return;
+
+    voiceClosing = true;
+
+    voiceDialog.classList.add('closing');
+
+    const duration = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches ? 0 : 300;
+
+    setTimeout(() => {
+
+      voiceDialog.close();
+
+      voiceDialog.classList.remove('closing');
+
+      document.documentElement.style.overflow =
+        previousOverflow;
+
+      if (typeof lenis !== 'undefined' && lenis) {
+
+        lenis.start();
+
+      }
+      voiceExpanded = false;
+      voiceClosing = false;
+      currentSpeed = 0;
+      // Restore previous focus
+      if (voiceOpener) {
+        voiceOpener.focus({
+          preventScroll: true
+        });
+      }
+      keyboardFocus =
+        viewport.matches(':focus-visible') ||
+        !!viewport.querySelector(':focus-visible');
+      hovering =
+        window.matchMedia('(hover: hover)').matches &&
+        viewport.matches(':hover');
+      resumeAt = performance.now() + 500;
+      startAnimation();
+    }, duration);
+  }
+  /* ============================================================
+    DISTINGUISH CLICKING FROM DRAGGING
+    ============================================================ */
+  viewport.addEventListener('pointerdown', () => {
+    voiceDragDetected = false;
+  }, true);
+  viewport.addEventListener('pointermove', () => {
+    if (dragging) {
+      voiceDragDetected = true;
+    }
+  });
+  /* ============================================================
+    CLICK ORIGINAL AND DUPLICATED CARDS
+    ============================================================ */
+  track.addEventListener('click', e => {
+    const card = e.target.closest('.tst');
+    if (!card) return;
+    if (voiceDragDetected) return;
+    openVoiceDialog(card);
+  });
+  /* ============================================================
+    KEYBOARD ACCESSIBILITY
+    ============================================================ */
+  originalCards.forEach(card => {
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-haspopup', 'dialog');
+    const authorName =
+      card.querySelector('.who b')?.textContent;
+    card.setAttribute(
+      'aria-label',
+      'Read testimonial from ' +
+      (authorName || 'this person')
+    );
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        openVoiceDialog(card);
+      }
+    });
+  });
+  /* ============================================================
+    CLOSE BUTTON
+    ============================================================ */
+  voiceClose.addEventListener('click', () => {
+    closeVoiceDialog();
+  });
+  /* Click outside expanded card */
+  voiceDialog.addEventListener('click', e => {
+    if (e.target === voiceDialog) {
+      closeVoiceDialog();
+    }
+  });
+  /* Escape key */
+  voiceDialog.addEventListener('cancel', e => {
+    e.preventDefault();
+    closeVoiceDialog();
+  });
+  /* Prevent other portfolio shortcuts while reading */
+  voiceDialog.addEventListener('keydown', e => {
+    e.stopPropagation();
+  });
+  /* INITIALIZE */
+  measureTrack();
+})();
+</script>
+
+<script>
+
+/* ============================================================
+   RECOGNITION DATABASE
+   ============================================================ */
+
+const RECOGNITIONS = [
+
+  /* 01 — COMMUNITY */
+
+  {
+    title:'Beginning My Volunteer Journey',
+
+    category:'Community',
+
+    organization:'Heartfulness Institute',
+
+    date:'January 2023',
+
+    year:'2023',
+
+    description:'Started contributing to community initiatives through volunteering and service.',
+
+    type:'community',
+
+    certificate:''
+  },
+
+  /* 02 — COMMUNITY LEADERSHIP */
+
+  {
+    title:'Teen Advisory Group',
+
+    category:'Community Leadership',
+
+    organization:'Hazel McCallion Central Library',
+
+    date:'September 2024',
+
+    year:'2024',
+
+    description:'Joined the Teen Advisory Group to help develop programs for local teenagers.',
+
+    type:'community',
+
+    certificate:''
+  },
+
+  /* 03 — ROBOTICS */
+
+  {
+    title:'Skills Ontario Robotics',
+
+    category:'Competition',
+
+    organization:'Skills Ontario',
+
+    date:'2026',
+
+    year:'2026',
+
+    description:'Participated in the robotics qualifiers as a robotic arm builder and servo specialist.',
+
+    type:'engineering',
+
+    certificate:''
+  },
+
+  /* 04 — PROFESSIONAL EXPERIENCE */
+
+  {
+    title:'iOS Development Co-op',
+
+    category:'Professional Milestone',
+
+    organization:'Career Education Council',
+
+    date:'July 2026',
+
+    year:'2026',
+
+    description:'Completed 153.5 co-op hours developing and testing StudentOS using SwiftUI.',
+
+    type:'engineering',
+
+    certificate:''
+  },
+
+  /* 05 — SCHOLARSHIP */
+
+  {
+    title:'Lester B. Pearson Scholarship Nomination',
+
+    category:'Academic Recognition',
+
+    organization:'Father Michael Goetz Secondary School',
+
+    date:'October 2026',
+
+    year:'2026',
+
+    description:'Selected as my school’s nominee for the University of Toronto international scholarship.',
+
+    type:'award',
+
+    certificate:''
+  },
+
+  /* 06 — CERTIFICATION */
+
+  {
+    title:'AI Foundations',
+
+    category:'Certification',
+
+    organization:'Artificial Intelligence',
+
+    date:'December 2026',
+
+    year:'2026',
+
+    description:'Completed foundational training in artificial intelligence concepts and applications.',
+
+    type:'certificate',
+
+    certificate:''
+  },
+
+  /* 07 — CERTIFICATION */
+
+  {
+    title:'Applied AI Foundations',
+
+    category:'Certification',
+
+    organization:'Artificial Intelligence',
+
+    date:'December 2026',
+
+    year:'2026',
+
+    description:'Further explored the practical applications of artificial intelligence.',
+
+    type:'certificate',
+
+    certificate:''
+  },
+
+  /* 08 — VOLUNTEERING */
+
+  {
+    title:'160+ Volunteer Hours',
+
+    category:'Community Milestone',
+
+    organization:'Community Involvement',
+
+    date:'By 2026',
+
+    year:'2026',
+
+    description:'Contributed to youth programs, environmental initiatives and community events.',
+
+    type:'community',
+
+    certificate:''
+  }
+
+];
+
+</script>
+
+<script>
+
+/* ============================================================
+   RECOGNITION TIMELINE ENGINE
+   ============================================================ */
+
+(function initRecognition() {
+
+  const section =
+    document.getElementById('recognition');
+
+  const viewport =
+    document.getElementById('recViewport');
+
+  const track =
+    document.getElementById('recTrack');
+
+  const progress =
+    document.getElementById('recProgress');
+
+  const yearDisplay =
+    document.getElementById('recYear');
+
+  const currentDisplay =
+    document.getElementById('recCurrent');
+
+  const totalDisplay =
+    document.getElementById('recTotal');
+
+  const previousButton =
+    document.getElementById('recPrev');
+
+  const nextButton =
+    document.getElementById('recNext');
+
+  const playButton =
+    document.getElementById('recPlay');
+
+  const dialog =
+    document.getElementById('recDialog');
+
+  if (!section || !RECOGNITIONS.length) return;
+
+  if (section.dataset.initialized) return;
+
+  section.dataset.initialized = 'true';
+
+  /* ==========================================================
+     CUSTOMIZABLE SETTINGS
+     ========================================================== */
+
+  const settings = {
+
+    autoSpeed: 22,
+
+    mobileSpeed: 16,
+
+    cardSpacing: 350,
+
+    mobileSpacing: 285,
+
+    smoothness: 0.085,
+
+    scrollSensitivity: 1,
+
+    dragSensitivity: 1.12,
+
+    resumeDelay: 1800,
+
+    pinDistance: 900
+
+  };
+
+  /* ==========================================================
+     CATEGORY COLOURS AND ICONS
+     ========================================================== */
+
+  const categories = {
+
+    award: {
+      color:'#efc66d',
+
+      icon:'M8 21h8M12 17v4M6 4h12v7a6 6 0 0 1-12 0V4zM6 6H3v3a4 4 0 0 0 4 4M18 6h3v3a4 4 0 0 1-4 4'
+    },
+
+    certificate: {
+      color:'#2de2c6',
+
+      icon:'M12 2a7 7 0 1 0 0 14a7 7 0 1 0 0-14M8 15L7 22L12 19L17 22L16 15M9 9L11 11L15 7'
+    },
+
+    academic: {
+      color:'#a78bfa',
+
+      icon:'M2 8L12 3L22 8L12 13L2 8ZM6 10V16C9 19 15 19 18 16V10M22 8V15'
+    },
+
+    athletics: {
+      color:'#60a5fa',
+
+      icon:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M2 12h20M12 2v20M5 5c5 4 5 10 0 14M19 5c-5 4-5 10 0 14'
+    },
+
+    community: {
+      color:'#ff8578',
+
+      icon:'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z'
+    },
+
+    engineering: {
+      color:'#818cf8',
+
+      icon:'M9 3h6v3H9zM5 6h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM8 11v2M16 11v2M8 16h8'
+    }
+
+  };
+
+  /* ==========================================================
+     VARIABLES
+     ========================================================== */
+
+  const count = RECOGNITIONS.length;
+
+  const items = [];
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
+
+  const desktop = window.matchMedia(
+    '(min-width: 901px) and (min-height: 900px)'
+  );
+
+  let spacing = 350;
+
+  let maxPosition = 0;
+
+  let position = 0;
+
+  let target = 0;
+
+  let activeIndex = -1;
+
+  let currentYear = '';
+
+  let paused = reducedMotion.matches;
+
+  let hovering = false;
+
+  let dragging = false;
+
+  let visible = false;
+
+  let previewOpen = false;
+
+  let finished = false;
+
+  let pointerId = null;
+
+  let startX = 0;
+
+  let startY = 0;
+
+  let startPosition = 0;
+
+  let resumeAt = 0;
+
+  let lastTime = 0;
+
+  let animationFrame = null;
+
+  let pin = null;
+
+  let lastProgress = 0;
+
+  const clamp = (value, min, max) =>
+    Math.max(min, Math.min(max, value));
+
+  totalDisplay.textContent =
+    String(count).padStart(2, '0');
+
+  /* ==========================================================
+     GENERATE ACHIEVEMENT CARDS
+     ========================================================== */
+
+  RECOGNITIONS.forEach((entry, index) => {
+
+    const category =
+      categories[entry.type] || categories.certificate;
+
+    const item = document.createElement('div');
+
+    item.className =
+      'rec-item ' + (index % 2 === 0 ? 'above' : 'below');
+
+    item.style.setProperty('--accent', category.color);
+
+    item.innerHTML = `
+
+      <div class="rec-node"></div>
+
+      <div class="rec-stem"></div>
+
+      <div class="rec-date"></div>
+
+      <article class="rec-card">
+
+        <div class="rec-card-top">
+
+          <div class="rec-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+              <path d="${category.icon}"/>
+
+            </svg>
+
+          </div>
+
+          <span class="rec-category"></span>
+
+        </div>
+
+        <h3 class="rec-title"></h3>
+
+        <div class="rec-org"></div>
+
+        <p class="rec-desc"></p>
+
+      </article>
+
+    `;
+
+    item.querySelector('.rec-date').textContent =
+      entry.date;
+
+    item.querySelector('.rec-category').textContent =
+      entry.category;
+
+    item.querySelector('.rec-title').textContent =
+      entry.title;
+
+    item.querySelector('.rec-org').textContent =
+      entry.organization;
+
+    item.querySelector('.rec-desc').textContent =
+      entry.description;
+
+    const card = item.querySelector('.rec-card');
+
+    /* Pause movement while reading */
+
+    card.addEventListener('pointerenter', e => {
+
+      if (e.pointerType === 'mouse') {
+        hovering = true;
+      }
+
+    });
+
+    card.addEventListener('pointerleave', e => {
+
+      if (e.pointerType === 'mouse') {
+
+        hovering = false;
+
+        resumeAt = performance.now() + 350;
+
+        startAnimation();
+
+      }
+
+    });
+
+    /* Optional certificate button */
+
+    if (entry.certificate) {
+
+      const button = document.createElement('button');
+
+      button.type = 'button';
+
+      button.className = 'rec-credential';
+
+      button.setAttribute('data-cursor', '');
+
+      button.textContent = 'View certificate ↗';
+
+      button.addEventListener('click', () => {
+
+        openCertificate(entry);
+
+      });
+
+      button.addEventListener('focus', () => {
+
+        goTo(index);
+
+      });
+
+      card.appendChild(button);
+
+    }
+
+    track.appendChild(item);
+
+    items.push(item);
+
+  });
+
+  /* ==========================================================
+     RESPONSIVE POSITIONING
+     ========================================================== */
+
+  function measure() {
+
+    const oldSpacing = spacing;
+
+    spacing = window.innerWidth <= 600
+      ? settings.mobileSpacing
+      : settings.cardSpacing;
+
+    position = (position / oldSpacing) * spacing;
+
+    target = (target / oldSpacing) * spacing;
+
+    maxPosition = spacing * (count - 1);
+
+    track.style.width = maxPosition + 'px';
+
+    items.forEach((item, index) => {
+
+      item.style.left = index * spacing + 'px';
+
+    });
+
+    // Allow room for taller cards and certificates
+
+    const tallest = Math.max(
+      ...items.map(item =>
+        item.querySelector('.rec-card').offsetHeight
+      )
+    );
+
+    viewport.style.height =
+      Math.max(570, (tallest + 75) * 2) + 'px';
+
+    render();
+
+  }
+
+  /* ==========================================================
+     PLAY, PAUSE AND REPLAY ICONS
+     ========================================================== */
+
+  const pauseIcon = `
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round">
+
+      <path d="M8 5V19"/>
+      <path d="M16 5V19"/>
+
+    </svg>
+
+  `;
+
+  const playIcon = `
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linejoin="round">
+
+      <path d="M8 5L19 12L8 19Z"/>
+
+    </svg>
+
+  `;
+
+  const replayIcon = `
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+      <path d="M3 3v5h5"/>
+
+    </svg>
+
+  `;
+
+  function updateControls() {
+
+    playButton.innerHTML =
+      finished ? replayIcon :
+      paused ? playIcon : pauseIcon;
+
+    const label =
+      finished ? 'Replay timeline' :
+      paused ? 'Play timeline' : 'Pause timeline';
+
+    playButton.setAttribute('aria-label', label);
+
+    playButton.title = label;
+
+    previousButton.disabled = activeIndex <= 0;
+
+    nextButton.disabled = activeIndex >= count - 1;
+
+  }
+
+  /* ==========================================================
+     RENDER TIMELINE
+     ========================================================== */
+
+  function render() {
+
+    const center = viewport.clientWidth / 2;
+
+    const offset = center - position;
+
+    track.style.transform =
+      `translate3d(${offset}px, 0, 0)`;
+
+    const progressValue = maxPosition
+      ? position / maxPosition
+      : 1;
+
+    progress.style.transform =
+      `translateY(-50%) scaleX(${progressValue})`;
+
+    const selected = clamp(
+      Math.round(position / spacing),
+      0,
+      count - 1
+    );
+
+    /* Update milestone states */
+
+    items.forEach((item, index) => {
+
+      const distance = index * spacing - position;
+
+      const shown =
+        distance < viewport.clientWidth * 0.40;
+
+      const reached =
+        distance <= spacing * 0.12;
+
+      item.classList.toggle('shown', shown);
+
+      item.classList.toggle('reached', reached);
+
+      item.classList.toggle(
+        'active',
+        index === selected
+      );
+
+    });
+
+    /* Update counter */
+
+    if (selected !== activeIndex) {
+
+      activeIndex = selected;
+
+      currentDisplay.textContent =
+        String(selected + 1).padStart(2, '0');
+
+      const year = RECOGNITIONS[selected].year;
+
+      /* Animate background year */
+
+      if (year !== currentYear) {
+
+        currentYear = year;
+
+        yearDisplay.textContent = year;
+
+        yearDisplay.classList.remove('changing');
+
+        void yearDisplay.offsetWidth;
+
+        yearDisplay.classList.add('changing');
+
+      }
+
+      updateControls();
+
+    }
+
+    /* Stop when final milestone is reached */
+
+    const atEnd =
+      position >= maxPosition - 0.5 &&
+      target >= maxPosition - 0.5;
+
+    if (atEnd !== finished) {
+
+      finished = atEnd;
+
+      updateControls();
+
+    }
+
+  }
+
+  /* ==========================================================
+     SMOOTH ANIMATION ENGINE
+     ========================================================== */
+
+  function animate(time) {
+
+    animationFrame = null;
+
+    if (!visible || document.hidden) {
+
+      lastTime = 0;
+
+      return;
+
+    }
+
+    const delta = lastTime
+      ? Math.min((time - lastTime) / 1000, 0.05)
+      : 0;
+
+    lastTime = time;
+
+    const speed = window.innerWidth <= 600
+      ? settings.mobileSpeed
+      : settings.autoSpeed;
+
+    const canAutoMove =
+      !paused &&
+      !hovering &&
+      !dragging &&
+      !previewOpen &&
+      !finished &&
+      time >= resumeAt &&
+      !viewport.contains(document.activeElement);
+
+    if (canAutoMove) {
+
+      target += speed * delta;
+
+    }
+
+    target = clamp(target, 0, maxPosition);
+
+    if (!dragging && !previewOpen) {
+
+      const smoothing = reducedMotion.matches
+        ? 1
+        : 1 - Math.pow(
+            1 - settings.smoothness,
+            delta * 60
+          );
+
+      position += (target - position) * smoothing;
+
+      if (Math.abs(target - position) < 0.1) {
+
+        position = target;
+
+      }
+
+    }
+
+    render();
+
+    animationFrame = requestAnimationFrame(animate);
+
+  }
+
+  function startAnimation() {
+
+    if (
+      animationFrame === null &&
+      visible &&
+      !document.hidden
+    ) {
+
+      animationFrame = requestAnimationFrame(animate);
+
+    }
+
+  }
+
+  /* ==========================================================
+     NAVIGATION
+     ========================================================== */
+
+  function goTo(index) {
+
+    const destination = clamp(
+      index,
+      0,
+      count - 1
+    );
+
+    target = destination * spacing;
+
+    finished = false;
+
+    resumeAt =
+      performance.now() + settings.resumeDelay;
+
+    startAnimation();
+
+  }
+
+  previousButton.addEventListener('click', () => {
+
+    goTo(Math.round(target / spacing) - 1);
+
+  });
+
+  nextButton.addEventListener('click', () => {
+
+    goTo(Math.round(target / spacing) + 1);
+
+  });
+
+  playButton.addEventListener('click', () => {
+
+    if (finished) {
+
+      target = 0;
+
+      finished = false;
+      paused = false;
+
+      resumeAt = performance.now() + 1800;
+
+    } else {
+
+      paused = !paused;
+
+      if (paused) {
+        target = position;
+      }
+
+      resumeAt = 0;
+
+    }
+
+    updateControls();
+
+    startAnimation();
+
+  });
+
+  /* ==========================================================
+     DRAGGING AND TOUCH SWIPING
+     ========================================================== */
+
+  viewport.addEventListener('pointerdown', e => {
+
+    if (e.button !== 0) return;
+
+    if (e.target.closest('button, a')) return;
+
+    if (pointerId !== null) return;
+
+    pointerId = e.pointerId;
+
+    startX = e.clientX;
+
+    startY = e.clientY;
+
+    startPosition = position;
+
+    dragging = false;
+
+  });
+
+  viewport.addEventListener('pointermove', e => {
+
+    if (pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - startX;
+
+    const dy = e.clientY - startY;
+
+    if (!dragging) {
+
+      if (Math.abs(dx) < 6) return;
+
+      if (Math.abs(dy) > Math.abs(dx)) return;
+
+      dragging = true;
+
+      viewport.classList.add('dragging');
+
+      viewport.setPointerCapture(e.pointerId);
+
+    }
+
+    target = clamp(
+      startPosition - dx * settings.dragSensitivity,
+      0,
+      maxPosition
+    );
+
+    position = target;
+
+    render();
+
+  });
+
+  function finishDrag(e) {
+
+    if (pointerId !== e.pointerId) return;
+
+    if (viewport.hasPointerCapture(e.pointerId)) {
+
+      viewport.releasePointerCapture(e.pointerId);
+
+    }
+
+    pointerId = null;
+
+    viewport.classList.remove('dragging');
+
+    if (dragging) {
+
+      target = clamp(
+        Math.round(position / spacing) * spacing,
+        0,
+        maxPosition
+      );
+
+      resumeAt =
+        performance.now() + settings.resumeDelay;
+
+    }
+
+    dragging = false;
+
+    if (document.activeElement === viewport) {
+      viewport.blur();
+    }
+
+    startAnimation();
+
+  }
+
+  window.addEventListener('pointerup', finishDrag);
+
+  window.addEventListener('pointercancel', finishDrag);
+
+  /* ==========================================================
+     KEYBOARD NAVIGATION
+     ========================================================== */
+
+  viewport.addEventListener('keydown', e => {
+
+    if (e.target.closest('button, a')) return;
+
+    if (e.key === 'ArrowRight') {
+
+      e.preventDefault();
+
+      goTo(activeIndex + 1);
+
+    }
+
+    if (e.key === 'ArrowLeft') {
+
+      e.preventDefault();
+
+      goTo(activeIndex - 1);
+
+    }
+
+    if (e.key === 'Home') {
+
+      e.preventDefault();
+
+      goTo(0);
+
+    }
+
+    if (e.key === 'End') {
+
+      e.preventDefault();
+
+      goTo(count - 1);
+
+    }
+
+    if (e.key === ' ') {
+
+      e.preventDefault();
+
+      playButton.click();
+
+    }
+
+  });
+
+  /* ==========================================================
+     GSAP SCROLL-DRIVEN MOVEMENT
+     ========================================================== */
+
+  function setupRecognitionScroll() {
+
+    if (pin) {
+
+      pin.kill();
+
+      pin = null;
+
+    }
+
+    if (
+      !window.gsap ||
+      !window.ScrollTrigger ||
+      !desktop.matches ||
+      reducedMotion.matches ||
+      section.offsetHeight > window.innerHeight + 2
+    ) {
+
+      section.querySelector('.rec-hint').textContent =
+        'Swipe or use the arrows to explore';
+
+      return;
+
+    }
+
+    section.querySelector('.rec-hint').textContent =
+      'Scroll or drag to explore';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    pin = ScrollTrigger.create({
+
+      trigger: section,
+
+      start: 'top top',
+
+      end: () =>
+        '+=' + Math.max(
+          settings.pinDistance,
+          (count - 1) * 220
+        ),
+
+      pin: true,
+
+      pinSpacing: true,
+
+      anticipatePin: 1,
+
+      invalidateOnRefresh: true,
+
+      onEnter: self => {
+
+        lastProgress = self.progress;
+
+      },
+
+      onEnterBack: self => {
+
+        lastProgress = self.progress;
+
+      },
+
+      onUpdate: self => {
+
+        const change =
+          self.progress - lastProgress;
+
+        lastProgress = self.progress;
+
+        if (dragging || previewOpen) return;
+
+        if (Math.abs(change) < 0.00001) return;
+
+        target = clamp(
+          target +
+          change *
+          maxPosition *
+          settings.scrollSensitivity,
+          0,
+          maxPosition
+        );
+
+        resumeAt = performance.now() + 700;
+
+        startAnimation();
+
+      },
+
+      onLeave: () => {
+
+        target = maxPosition;
+
+        startAnimation();
+
+      },
+
+      onLeaveBack: () => {
+
+        target = 0;
+
+        startAnimation();
+
+      }
+
+    });
+
+  }
+
+  /* ==========================================================
+     CERTIFICATE PREVIEW
+     ========================================================== */
+
+  let previousOverflow = '';
+
+  function openCertificate(entry) {
+
+    if (!entry.certificate) return;
+
+    previewOpen = true;
+
+    target = position;
+
+    document.getElementById('recImage').src =
+      entry.certificate;
+
+    document.getElementById('recImage').alt =
+      entry.title + ' certificate';
+
+    document.getElementById('recDialogTitle')
+      .textContent = entry.title;
+
+    document.getElementById('recDialogOrg')
+      .textContent = entry.organization;
+
+    previousOverflow =
+      document.documentElement.style.overflow;
+
+    document.documentElement.style.overflow =
+      'hidden';
+
+    if (typeof lenis !== 'undefined' && lenis) {
+
+      lenis.stop();
+
+    }
+
+    dialog.showModal();
+
+  }
+
+  document.getElementById('recClose')
+    .addEventListener('click', () => {
+
+      dialog.close();
+
+    });
+
+  dialog.addEventListener('click', e => {
+
+    if (e.target === dialog) {
+
+      dialog.close();
+
+    }
+
+  });
+
+  dialog.addEventListener('keydown', e => {
+
+    e.stopPropagation();
+
+  });
+
+  dialog.addEventListener('close', () => {
+
+    previewOpen = false;
+
+    document.documentElement.style.overflow =
+      previousOverflow;
+
+    if (typeof lenis !== 'undefined' && lenis) {
+
+      lenis.start();
+
+    }
+
+    resumeAt = performance.now() + 1000;
+
+    startAnimation();
+
+  });
+
+  /* ==========================================================
+     PERFORMANCE OPTIMIZATION
+     ========================================================== */
+
+  const observer = new IntersectionObserver(
+
+    entries => {
+
+      entries.forEach(entry => {
+
+        visible = entry.isIntersecting;
+
+        if (visible) {
+
+          lastTime = 0;
+
+          startAnimation();
+
+        }
+
+      });
+
+    },
+
+    {
+      threshold: 0.1
+    }
+
+  );
+
+  observer.observe(viewport);
+
+  document.addEventListener(
+    'visibilitychange',
+    () => {
+
+      lastTime = 0;
+
+      if (!document.hidden) {
+
+        startAnimation();
+
+      }
+
+    }
+  );
+
+  /* ==========================================================
+     INITIALIZATION
+     ========================================================== */
+
+  measure();
+
+  updateControls();
+
+  setupRecognitionScroll();
+
+  let resizeTimer;
+
+  window.addEventListener('resize', () => {
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+
+      if (pin) {
+
+        pin.kill();
+
+        pin = null;
+
+      }
+
+      measure();
+
+      setupRecognitionScroll();
+
+      if (window.ScrollTrigger) {
+
+        ScrollTrigger.refresh();
+
+      }
+
+    }, 250);
+
+  });
+
+  reducedMotion.addEventListener('change', () => {
+
+    paused = reducedMotion.matches;
+
+    updateControls();
+
+    setupRecognitionScroll();
+
+  });
+
+  if (document.fonts) {
+
+    document.fonts.ready.then(() => {
+
+      measure();
+
+      setupRecognitionScroll();
+
+      if (window.ScrollTrigger) {
+
+        ScrollTrigger.refresh();
+
+      }
+
+    });
+
+  }
+
+})();
+
+</script>
+
+<script src="./blog.js"></script>
 
 </body>
 </html>
