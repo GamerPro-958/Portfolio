@@ -603,6 +603,9 @@ footer{position:relative;z-index:2;padding:80px clamp(20px,5vw,60px) 50px;border
 .ph.personal-portfolio {
   background: url('images/personal-portfolio.png') center/cover no-repeat;
 }
+.ph.skills-2026 {
+  background: url('images/skills-2026.jpeg') center/cover no-repeat;
+}
 .ph.game {
   background: url('images/game.jpg') center/cover no-repeat;
 }
@@ -5431,7 +5434,7 @@ const PROJECTS=[
     /* ============================================================
      SKILLS ONTARIO 2026
      ============================================================ */
-  {id:'p5',cat:'robotics',tag:'COMPETITION ROBOTICS',title:'Skills Ontario 2026',cls:'',media:'ph v3',
+  {id:'p5',cat:'robotics',tag:'COMPETITION ROBOTICS',title:'Skills Ontario 2026',cls:'',media:'ph skills-2026',
    desc:'Designed, modelled, and built a servo-controlled robotic arm for the Skills Ontario Robotics qualifiers, integrating mechanical assembly, 3D modelling, and C++ programming to control arm movements.',
    tags:['C++','Servos','3D CAD'],stats:[['30 hrs','Time Invested'],['2026','Competition Year'],['Qualifiers','Competition Stage']],demo:'#',demoLabel:'View gallery ↗',code:'#',codeLabel:'Source code',
    /* TEAM INFORMATION */
@@ -9776,164 +9779,95 @@ const RECOGNITIONS = [
     .addEventListener('click', () => {
 
       dialog.close();
-
     });
-
   dialog.addEventListener('click', e => {
-
     if (e.target === dialog) {
-
       dialog.close();
-
     }
-
   });
-
   dialog.addEventListener('keydown', e => {
-
     e.stopPropagation();
-
   });
-
   dialog.addEventListener('close', () => {
-
     previewOpen = false;
-
     document.documentElement.style.overflow =
       previousOverflow;
-
     if (typeof lenis !== 'undefined' && lenis) {
-
       lenis.start();
-
     }
-
     resumeAt = performance.now() + 1000;
-
     startAnimation();
-
   });
 
   /* ==========================================================
      PERFORMANCE OPTIMIZATION
      ========================================================== */
-
   const observer = new IntersectionObserver(
-
     entries => {
-
       entries.forEach(entry => {
-
         visible = entry.isIntersecting;
-
         if (visible) {
-
           lastTime = 0;
-
           startAnimation();
-
         }
-
       });
-
     },
-
     {
       threshold: 0.1
     }
-
   );
-
   observer.observe(viewport);
-
   document.addEventListener(
     'visibilitychange',
     () => {
-
       lastTime = 0;
-
       if (!document.hidden) {
-
         startAnimation();
-
       }
-
     }
   );
 
   /* ==========================================================
      INITIALIZATION
      ========================================================== */
-
   measure();
-
   updateControls();
-
   setupRecognitionScroll();
-
   let resizeTimer;
-
   window.addEventListener('resize', () => {
-
     clearTimeout(resizeTimer);
-
     resizeTimer = setTimeout(() => {
-
       if (pin) {
-
         pin.kill();
-
         pin = null;
-
       }
-
       measure();
-
       setupRecognitionScroll();
-
       if (window.ScrollTrigger) {
-
         ScrollTrigger.refresh();
-
       }
-
     }, 250);
-
   });
-
   reducedMotion.addEventListener('change', () => {
-
     paused = reducedMotion.matches;
-
     updateControls();
-
     setupRecognitionScroll();
-
   });
-
   if (document.fonts) {
-
     document.fonts.ready.then(() => {
-
       measure();
-
       setupRecognitionScroll();
-
       if (window.ScrollTrigger) {
-
         ScrollTrigger.refresh();
-
       }
-
     });
-
   }
-
 })();
-
 </script>
 
 <script src="./blog.js"></script>
+
+<script src="./studentos.js"></script>
 
 </body>
 </html>
